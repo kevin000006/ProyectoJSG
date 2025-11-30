@@ -1,0 +1,85 @@
+package edu.utp.proyectojsg.controller;
+
+import edu.utp.proyectojsg.command.ICommand;
+import edu.utp.proyectojsg.command.IQueryResultCommand;
+import edu.utp.proyectojsg.command.trabajador.BloqueoEmpleadoCommand;
+import edu.utp.proyectojsg.command.trabajador.EditarEmpleadoCommand;
+import edu.utp.proyectojsg.command.trabajador.EliminarTrabajadorCommand;
+import edu.utp.proyectojsg.command.trabajador.NuevoEmpleadoCommand;
+import edu.utp.proyectojsg.command.trabajador.ObtenerTrabajadoresPaginadoCommand;
+import edu.utp.proyectojsg.core.ResponsePaginador;
+import edu.utp.proyectojsg.models.EmpleadoModel;
+import edu.utp.proyectojsg.models.ProfesionModel;
+import edu.utp.proyectojsg.repository.trabajador.ITrabajadorRepository;
+import edu.utp.proyectojsg.repository.trabajador.TrabajadorRepositoryImpl;
+
+
+public class TrabajadorController {
+    
+    public ITrabajadorRepository trabajadorRepository;
+    
+    public TrabajadorController()
+    {
+        this.trabajadorRepository = new TrabajadorRepositoryImpl();
+    }
+    
+    public ResponsePaginador<EmpleadoModel> GetParofesionPaginado(String filtro, int page, int pageItems) throws Exception
+    {
+        try {
+            IQueryResultCommand<ResponsePaginador<EmpleadoModel>> command = 
+                new ObtenerTrabajadoresPaginadoCommand(trabajadorRepository,filtro,page,pageItems); 
+        
+        command.execute();
+        return command.getResult();
+        } catch (Exception e) {            
+         throw new Exception("Un error ocurrio al tratar de obtener los emeplados");
+        }        
+        
+    }
+    
+    public void RegistrarEmpleado(EmpleadoModel entity) throws Exception
+    {
+        try {
+            ICommand command = new NuevoEmpleadoCommand(trabajadorRepository, entity);            
+            command.execute();                    
+                    
+        } catch (Exception e) {
+           throw new Exception(e.getMessage());
+        }
+    }
+    
+    public void ActualizarEmpleado(EmpleadoModel entity) throws Exception
+    {
+        try {
+            ICommand command = new EditarEmpleadoCommand(trabajadorRepository, entity);            
+            command.execute();                    
+                    
+        } catch (Exception e) {
+           throw new Exception(e.getMessage());
+        }
+    }
+    
+    public void EliminarEmpleado(String id) throws Exception
+    {
+        try {
+            ICommand command = new EliminarTrabajadorCommand(trabajadorRepository, id);            
+            command.execute();                    
+                    
+        } catch (Exception e) {
+           throw new Exception("Ocurrio un error al tratar de eliminar al emepleado");
+        }
+    }
+    
+    public void BloqueoEmpleado(String id) throws Exception
+    {
+        try {
+            ICommand command = new BloqueoEmpleadoCommand(trabajadorRepository, id);            
+            command.execute();                    
+                    
+        } catch (Exception e) {
+           throw new Exception(e.getMessage());
+        }
+    }
+    
+    
+}

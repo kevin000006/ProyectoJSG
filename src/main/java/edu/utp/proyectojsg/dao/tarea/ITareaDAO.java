@@ -1,0 +1,14 @@
+package edu.utp.proyectojsg.dao.tarea;
+
+import edu.utp.proyectojsg.dao.IGenericDAO;
+import edu.utp.proyectojsg.models.BitacoraTareaModel;
+import edu.utp.proyectojsg.models.TareaModel;
+import java.sql.SQLException;
+import java.util.List;
+
+
+public interface ITareaDAO extends  IGenericDAO<TareaModel, Integer>{
+    
+    List<BitacoraTareaModel> finAllBitacoraTarea(int tarea)throws SQLException;
+    
+}

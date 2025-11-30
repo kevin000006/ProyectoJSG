@@ -1,0 +1,13 @@
+package edu.utp.proyectojsg.repository.trabajador;
+
+import edu.utp.proyectojsg.models.EmpleadoModel;
+import edu.utp.proyectojsg.repository.IObservableRepository;
+import edu.utp.proyectojsg.repository.IRepository;
+
+
+
+public interface ITrabajadorRepository extends IRepository<EmpleadoModel, String> ,IObservableRepository<EmpleadoModel>{
+    
+    void toogleBloqueado(String id) throws Exception;
+    
+}
