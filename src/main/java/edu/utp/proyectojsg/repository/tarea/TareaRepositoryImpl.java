@@ -5,10 +5,11 @@ import edu.utp.proyectojsg.dao.tarea.ITareaDAO;
 import edu.utp.proyectojsg.dao.tarea.TareaDAOJdbcImpl;
 import edu.utp.proyectojsg.models.BitacoraTareaModel;
 import edu.utp.proyectojsg.models.TareaModel;
+import edu.utp.proyectojsg.repository.ObservableRepository;
 import java.util.List;
 
 
-public class TareaRepositoryImpl implements ITareaRepository{
+public class TareaRepositoryImpl extends ObservableRepository implements ITareaRepository{
 
     private ITareaDAO dao;
     
@@ -20,7 +21,8 @@ public class TareaRepositoryImpl implements ITareaRepository{
     
     @Override
     public void add(TareaModel entity) throws Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.dao.save(entity);
+        notifyObservers();
     }
 
     @Override
@@ -35,7 +37,10 @@ public class TareaRepositoryImpl implements ITareaRepository{
 
     @Override
     public void update(TareaModel entity) throws Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    
+        this.dao.update(entity);
+        notifyObservers();
+        
     }
 
     @Override
@@ -43,6 +48,14 @@ public class TareaRepositoryImpl implements ITareaRepository{
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
+    @Override
+    public void CambiarEstadoTarea(int tarea, int nuevoEstado, String comentario) throws Exception {
+    
+        this.dao.CambiarEstadoTarea(tarea, nuevoEstado, comentario);
+        notifyObservers();
+        
+    }
+        
     @Override
     public ResponsePaginador<TareaModel> findAllPagination(String filter, int page, int pageItems) throws Exception {
 
@@ -54,6 +67,10 @@ public class TareaRepositoryImpl implements ITareaRepository{
         return this.dao.finAllBitacoraTarea(tarea);
     }
     
-    
+    @Override
+    public List<TareaModel> ListarTareasActivasXEquipo(int equipo)throws Exception
+    {
+        return this.dao.ListarTareasActivasXEquipo(equipo);
+    }
     
 }

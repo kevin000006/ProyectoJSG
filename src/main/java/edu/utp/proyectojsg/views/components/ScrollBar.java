@@ -8,7 +8,7 @@ public class ScrollBar extends JScrollBar {
     public ScrollBar() {
         setUI(new ModernScrollBarUI());
         setPreferredSize(new Dimension(5, 5));
-        setBackground(new Color(242, 242, 242));
+        setBackground(new Color(255, 122, 0));
         setUnitIncrement(20);
     }
 }

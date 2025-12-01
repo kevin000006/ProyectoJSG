@@ -64,6 +64,13 @@ public class TrabajadorRepositoryImpl extends ObservableRepository implements IT
         return this.dao.findAllPagination(filter, page, pageItems);
         
     }
+
+    @Override
+    public boolean iniciarSesion(String usuario, String clave) throws Exception {
+        return this.dao.iniciarSesion(usuario, clave);
+    }
+    
+    
     
     
     

@@ -3,6 +3,7 @@ package edu.utp.proyectojsg.repository.equipo;
 import edu.utp.proyectojsg.core.ResponsePaginador;
 import edu.utp.proyectojsg.dao.equipo.EquipoDAOJdbcImpl;
 import edu.utp.proyectojsg.dao.equipo.IEquipoDAO;
+import edu.utp.proyectojsg.models.EmpeladoInEquipoModel;
 import edu.utp.proyectojsg.models.EquipoModel;
 import edu.utp.proyectojsg.repository.ObservableRepository;
 import java.util.List;
@@ -59,6 +60,27 @@ public class EquipoRepositoryImpl  extends ObservableRepository  implements IEqu
     public void RemoverColaborador(int equipo, String colaborado) throws Exception {
         this.dao.RemoverColaborador(equipo, colaborado);
     }
+
+    @Override
+    public void AsignarTarea(int equipo, int tarea) throws Exception {
+        this.dao.AsignarTarea(equipo, tarea);
+    }
+
+    @Override
+    public void RemoverTarea(int equipo, int tarea) throws Exception {
+        this.dao.RemoverTarea(equipo, tarea);
+    }
+
+    @Override
+    public List<EmpeladoInEquipoModel> EmpleadosXEquipo(int equipo) throws Exception {
+        return this.dao.EmpleadosXEquipo(equipo);
+    }
+
+    @Override
+    public void AsignarResponsableTarea(int equipo, int tarea, String responsable) throws Exception {
+         this.dao.AsignarResponsableTarea(equipo, tarea, responsable);
+    }
+    
     
     
     

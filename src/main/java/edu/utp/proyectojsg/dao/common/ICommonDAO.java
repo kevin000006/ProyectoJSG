@@ -16,4 +16,9 @@ public interface ICommonDAO {
     List<ComboListItemString> finAllComboColaboradoresLibres(String filtro) throws SQLException;
     List<ComboListItemString> finAllComboColaboradoresXEquipo(int equipo) throws SQLException;
     
+    
+    List<ComboListItem> finAllTareasCreadas(String filtro)throws SQLException;
+    List<ComboListItem> finAllTareasEquipo(int equipo)throws SQLException;
+    
+    
 }

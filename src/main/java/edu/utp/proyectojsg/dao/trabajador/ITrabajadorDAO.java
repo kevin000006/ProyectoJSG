@@ -7,5 +7,7 @@ import java.sql.SQLException;
 public interface ITrabajadorDAO extends IGenericDAO<EmpleadoModel,String>{
     
     void toogleBloqueado(String id) throws SQLException;
+    boolean iniciarSesion(String usuario, String clave)throws SQLException;
+    
     
 }

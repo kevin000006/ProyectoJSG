@@ -19,7 +19,7 @@
     <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
     <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
     <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
-    <AuxValue name="designerSize" type="java.awt.Dimension" value="-84,-19,0,5,115,114,0,18,106,97,118,97,46,97,119,116,46,68,105,109,101,110,115,105,111,110,65,-114,-39,-41,-84,95,68,20,2,0,2,73,0,6,104,101,105,103,104,116,73,0,5,119,105,100,116,104,120,112,0,0,3,73,0,0,3,-112"/>
+    <AuxValue name="designerSize" type="java.awt.Dimension" value="-84,-19,0,5,115,114,0,18,106,97,118,97,46,97,119,116,46,68,105,109,101,110,115,105,111,110,65,-114,-39,-41,-84,95,68,20,2,0,2,73,0,6,104,101,105,103,104,116,73,0,5,119,105,100,116,104,120,112,0,0,3,73,0,0,3,-115"/>
   </AuxValues>
 
   <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"/>
@@ -77,22 +77,22 @@
               <Layout>
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="102" attributes="0">
-                          <EmptySpace max="-2" attributes="0"/>
-                          <Component id="labelSubTitle1" min="-2" pref="357" max="-2" attributes="0"/>
-                          <EmptySpace max="32767" attributes="0"/>
-                      </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <Group type="103" groupAlignment="1" attributes="0">
                               <Component id="paginador" alignment="1" min="-2" pref="849" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="1" max="-2" attributes="0">
                                   <Component id="btnNuevo" min="-2" pref="120" max="-2" attributes="0"/>
-                                  <Component id="labelTitleForm1" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="pTareas" alignment="0" pref="855" max="32767" attributes="0"/>
                                   <Component id="panelBorder1" alignment="0" max="32767" attributes="0"/>
-                                  <Component id="pTareas" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="lbtitulo" alignment="0" min="-2" pref="525" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <EmptySpace min="0" pref="15" max="32767" attributes="0"/>
+                      </Group>
+                      <Group type="102" alignment="0" attributes="0">
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="lbDescripcion" min="-2" pref="519" max="-2" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -100,9 +100,9 @@
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="labelTitleForm1" min="-2" max="-2" attributes="0"/>
+                          <Component id="lbtitulo" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="labelSubTitle1" min="-2" max="-2" attributes="0"/>
+                          <Component id="lbDescripcion" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Component id="panelBorder1" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -117,12 +117,12 @@
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Component class="edu.utp.proyectojsg.views.components.Labels.LabelTitleForm" name="labelTitleForm1">
+                <Component class="edu.utp.proyectojsg.views.components.Labels.LabelTitleForm" name="lbtitulo">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Gesti&#xf3;n de Tareas"/>
                   </Properties>
                 </Component>
-                <Component class="edu.utp.proyectojsg.views.components.Labels.LabelSubTitle" name="labelSubTitle1">
+                <Component class="edu.utp.proyectojsg.views.components.Labels.LabelSubTitle" name="lbDescripcion">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Monitorea, Crea y administra tareas para los equipos."/>
                   </Properties>
@@ -156,7 +156,7 @@
                                       <Component id="cboPrioridad" min="-2" pref="200" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
-                              <EmptySpace pref="14" max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace max="32767" attributes="0"/>
@@ -239,11 +239,17 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Buscar"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnBuscarActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="edu.utp.proyectojsg.views.components.Buttons.InfoButton" name="btnLimpiar">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Limpiar"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnLimpiarActionPerformed"/>
+                      </Events>
                     </Component>
                   </SubComponents>
                 </Container>

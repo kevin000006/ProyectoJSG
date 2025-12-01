@@ -1,8 +1,11 @@
 package edu.utp.proyectojsg.dao.trabajador;
 
+import edu.utp.proyectojsg.core.ApplicationContext;
 import edu.utp.proyectojsg.core.DatabaseConnectionManager;
 import edu.utp.proyectojsg.core.ResponsePaginador;
+import edu.utp.proyectojsg.models.ComboListItem;
 import edu.utp.proyectojsg.models.EmpleadoModel;
+import edu.utp.proyectojsg.models.EquipoModel;
 import edu.utp.proyectojsg.models.PerfilModel;
 import edu.utp.proyectojsg.models.ProfesionModel;
 import java.sql.CallableStatement;
@@ -11,6 +14,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.sql.Types;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -155,6 +159,85 @@ public class TrabajadorDAOJdbcImpl implements ITrabajadorDAO{
              if (cs != null) { try { cs.close(); } catch (SQLException e){}}
         }
     }
+
+    @Override
+    public boolean iniciarSesion(String usuario, String clave)throws SQLException {
+        
+        
+        Connection connection = null;
+        CallableStatement cs = null;
+        ResultSet rsTrabajador = null;
+        ResultSet rsEquipos = null;
+        
+        //ResultSet rs = null;
+        boolean resultado = false;
+        
+        
+         try {
+            
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Trabajador_IniciarSesion(?,?)");
+            cs.setString(1, usuario);
+            cs.setString(2, clave);
+            
+            boolean hasResults = cs.execute();
+            
+            if (hasResults){
+                rsTrabajador = cs.getResultSet();
+                if (rsTrabajador.next())
+                {
+                    EmpleadoModel entity = new EmpleadoModel();        
+                    entity.setCodigo(rsTrabajador.getString("codigo"));
+                    entity.setNombre(rsTrabajador.getString("nombres"));
+                    entity.setApellido(rsTrabajador.getString("apellidos"));
+                    Timestamp ts = rsTrabajador.getTimestamp("ultima_fecha_ingreso");
+                    entity.setUltimaFechaIngreso(ts.toLocalDateTime());
+                    
+                    PerfilModel perfil = new PerfilModel();
+                    perfil.setCodigo(rsTrabajador.getInt("perfil_codigo"));
+                    perfil.setNombre(rsTrabajador.getString("perfil_nombre"));
+                    
+                    entity.setPerfil(perfil);
+                    
+                    ApplicationContext.getInstance().setUsuarioSesion(entity);
+                    
+                    if(cs.getMoreResults())
+                    {
+                        rsEquipos = cs.getResultSet();
+                        List<ComboListItem> misEquipos = new ArrayList();
+                        while (rsEquipos.next()){
+                            
+                            ComboListItem equipo = new ComboListItem();
+                            equipo.setId(rsEquipos.getInt("equipo_codigo"));
+                            equipo.setText(rsEquipos.getString("equipo_nombre"));
+                            misEquipos.add(equipo);
+                        }
+                        ApplicationContext.getInstance().setMisEquipos(misEquipos);
+                        if(!misEquipos.isEmpty())
+                        {
+                            ApplicationContext.getInstance().setEquipoContext(misEquipos.get(0));
+                        }else{
+                            ApplicationContext.getInstance().setEquipoContext(null);
+                        }
+                        
+                    }
+                }else{
+                   throw new SQLException("Error de datos: El login fue exitoso, pero no se encontraron datos del usuario."); 
+                }
+            }
+            
+        } finally {
+             if (rsTrabajador != null) { try { rsTrabajador.close(); } catch (SQLException e){}}
+             if (rsEquipos != null) { try { rsEquipos.close(); } catch (SQLException e){}}
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+        return resultado;
+        
+    }
+    
+ 
     
     
     private EmpleadoModel mapResultToEmpleado(ResultSet rs) throws SQLException

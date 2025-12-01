@@ -20,6 +20,7 @@ public class EmpleadoModel {
     private int cantidadIntentosFallidos;
     private LocalDateTime ultimaFechaIngreso;
     private boolean estado;
+    private EquipoModel equipo;
 
     
     public EmpleadoModel() {
@@ -187,6 +188,14 @@ public class EmpleadoModel {
 
     public void setEstado(boolean estado) {
         this.estado = estado;
+    }
+
+    public EquipoModel getEquipo() {
+        return equipo;
+    }
+
+    public void setEquipo(EquipoModel equipo) {
+        this.equipo = equipo;
     }
 
     

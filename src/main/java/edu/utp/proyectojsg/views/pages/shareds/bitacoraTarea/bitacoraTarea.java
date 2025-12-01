@@ -6,6 +6,7 @@ import edu.utp.proyectojsg.models.BitacoraTareaModel;
 import edu.utp.proyectojsg.models.FakeDataDemo;
 import edu.utp.proyectojsg.models.TareaModel;
 import edu.utp.proyectojsg.views.helpers.CommonHelper;
+import edu.utp.proyectojsg.views.helpers.DialogHelper;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.util.ArrayList;
@@ -266,6 +267,11 @@ public class bitacoraTarea extends javax.swing.JPanel {
         );
 
         btnCerrar.setText("Cerrar Historial");
+        btnCerrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCerrarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -303,6 +309,12 @@ public class bitacoraTarea extends javax.swing.JPanel {
                 .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarActionPerformed
+        
+        DialogHelper.closeDialog(evt);
+        
+    }//GEN-LAST:event_btnCerrarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

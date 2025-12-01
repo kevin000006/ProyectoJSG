@@ -15,4 +15,9 @@ public interface ICommonRepository {
     List<ComboListItemString> finAllComboColaboradoresLibres(String filtro) throws Exception;
     List<ComboListItemString> finAllComboColaboradoresXEquipo(int equipo) throws Exception;
     
+    
+    List<ComboListItem> finAllTareasCreadas(String filtro)throws Exception;
+    List<ComboListItem> finAllTareasEquipo(int equipo)throws Exception;
+    
+    
 }

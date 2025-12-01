@@ -61,7 +61,7 @@
                               <Group type="102" attributes="0">
                                   <Component id="lbEstado" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="labelSubTitle1" min="-2" pref="158" max="-2" attributes="0"/>
+                                  <Component id="lbLimite" min="-2" pref="158" max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
@@ -105,7 +105,7 @@
                   <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="lbEstado" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="labelSubTitle1" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="lbLimite" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Component id="jSeparator2" min="-2" pref="10" max="-2" attributes="0"/>
@@ -220,10 +220,10 @@
             </Property>
           </Properties>
         </Component>
-        <Component class="edu.utp.proyectojsg.views.components.Labels.LabelSubTitle" name="labelSubTitle1">
+        <Component class="edu.utp.proyectojsg.views.components.Labels.LabelSubTitle" name="lbLimite">
           <Properties>
             <Property name="horizontalAlignment" type="int" value="4"/>
-            <Property name="text" type="java.lang.String" value="Creado: 15 Enero, 2025"/>
+            <Property name="text" type="java.lang.String" value="F. Limite: 15 Enero, 2025"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JSeparator" name="jSeparator2">
@@ -238,7 +238,7 @@
         </Component>
         <Component class="edu.utp.proyectojsg.views.components.Buttons.DefaultButton" name="btnEliminar">
           <Properties>
-            <Property name="text" type="java.lang.String" value="D"/>
+            <Property name="text" type="java.lang.String" value="C"/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEliminarActionPerformed"/>

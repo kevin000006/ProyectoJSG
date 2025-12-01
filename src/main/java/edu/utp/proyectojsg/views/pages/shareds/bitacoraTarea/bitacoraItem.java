@@ -92,6 +92,7 @@ public class bitacoraItem extends javax.swing.JPanel {
         lbComentario.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
         lbComentario.setRows(2);
         lbComentario.setText("El requisito del endpoint ha cambiado y la funcionalidad será obsoleta. Tarea se cancela.");
+        lbComentario.setFocusable(false);
         jScrollPane2.setViewportView(lbComentario);
 
         javax.swing.GroupLayout panelBorder1Layout = new javax.swing.GroupLayout(panelBorder1);

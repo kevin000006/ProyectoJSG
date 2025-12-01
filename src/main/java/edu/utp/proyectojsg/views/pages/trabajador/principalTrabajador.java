@@ -8,39 +8,76 @@ public class principalTrabajador extends javax.swing.JInternalFrame {
 
     public principalTrabajador() {
         initComponents();
-        lbTitulo.setText("Bienvenido," + ApplicationContext.getInstance().getSesion().toString());
+        //lbTitulo.setText("Bienvenido," + ApplicationContext.getInstance().getSesion().toString());
     }
 
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        lbTitulo = new edu.utp.proyectojsg.views.components.Labels.LabelTitleForm();
+        spMain = new javax.swing.JScrollPane();
+        main = new javax.swing.JPanel();
+        page = new javax.swing.JPanel();
+        labelTitleForm1 = new edu.utp.proyectojsg.views.components.Labels.LabelTitleForm();
+        labelSubTitle1 = new edu.utp.proyectojsg.views.components.Labels.LabelSubTitle();
 
-        lbTitulo.setText("Bienvenido, Junior M.");
+        spMain.setBorder(null);
+        spMain.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        spMain.setPreferredSize(new java.awt.Dimension(900, 800));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(37, 37, 37)
-                .addComponent(lbTitulo, javax.swing.GroupLayout.DEFAULT_SIZE, 576, Short.MAX_VALUE)
-                .addContainerGap())
+        main.setBackground(new java.awt.Color(246, 247, 248));
+        main.setPreferredSize(new java.awt.Dimension(900, 800));
+        main.setLayout(new java.awt.GridBagLayout());
+
+        page.setBackground(new java.awt.Color(248, 249, 252));
+        page.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        page.setPreferredSize(new java.awt.Dimension(900, 800));
+
+        labelTitleForm1.setText("Mi Flujo de Trabajo");
+
+        labelSubTitle1.setText("Gestiona tus tareas: Listas para empezar, en proceso o a la espera de aprobación.");
+
+        javax.swing.GroupLayout pageLayout = new javax.swing.GroupLayout(page);
+        page.setLayout(pageLayout);
+        pageLayout.setHorizontalGroup(
+            pageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pageLayout.createSequentialGroup()
+                .addGroup(pageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(labelTitleForm1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(labelSubTitle1, javax.swing.GroupLayout.PREFERRED_SIZE, 711, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 169, Short.MAX_VALUE))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(lbTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 304, Short.MAX_VALUE))
+        pageLayout.setVerticalGroup(
+            pageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pageLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(labelTitleForm1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(labelSubTitle1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(709, Short.MAX_VALUE))
         );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        main.add(page, gridBagConstraints);
+
+        spMain.setViewportView(main);
+
+        getContentPane().add(spMain, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private edu.utp.proyectojsg.views.components.Labels.LabelTitleForm lbTitulo;
+    private edu.utp.proyectojsg.views.components.Labels.LabelSubTitle labelSubTitle1;
+    private edu.utp.proyectojsg.views.components.Labels.LabelTitleForm labelTitleForm1;
+    private javax.swing.JPanel main;
+    private javax.swing.JPanel page;
+    private javax.swing.JScrollPane spMain;
     // End of variables declaration//GEN-END:variables
 }

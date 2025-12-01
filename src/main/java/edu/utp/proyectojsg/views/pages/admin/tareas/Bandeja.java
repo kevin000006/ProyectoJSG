@@ -8,6 +8,7 @@ import edu.utp.proyectojsg.core.ResponsePaginador;
 import edu.utp.proyectojsg.models.ComboListItem;
 import edu.utp.proyectojsg.models.FakeDataDemo;
 import edu.utp.proyectojsg.models.TareaModel;
+import edu.utp.proyectojsg.repository.IDataObserver;
 import edu.utp.proyectojsg.views.dashboard;
 import edu.utp.proyectojsg.views.helpers.CommonHelper;
 import edu.utp.proyectojsg.views.helpers.DialogHelper;
@@ -16,7 +17,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 
 
-public class Bandeja extends javax.swing.JInternalFrame {
+public class Bandeja extends javax.swing.JInternalFrame implements IDataObserver{
  
     private dashboard frmPrincipal;
     private int pagina  =1, itemsPage = 6;
@@ -28,6 +29,7 @@ public class Bandeja extends javax.swing.JInternalFrame {
          frmPrincipal = ApplicationContext.getInstance().getDashboard();
          commonController = DependencyFactory.getInstance().getCommonController();
          controller = DependencyFactory.getInstance().getTareaController();
+         controller.tareaRespository.addObserver(this);
          
          
          startComponents();  
@@ -41,6 +43,18 @@ public class Bandeja extends javax.swing.JInternalFrame {
     private void startComponents()
     {
         CommonHelper.setModernScrroll(spMain);
+        
+        if(ApplicationContext.getInstance().getSesion().getPerfil().getCodigo() == 1)
+        {
+            btnNuevo.setVisible(false);
+            lbtitulo.setText("Monitoreo de Tareas");
+            lbDescripcion.setText("Revisa el estado de las tareas asi como su ciclo de vida.");
+            
+        }else{
+            btnNuevo.setVisible(true);
+        }
+        
+        
     }
     
     private void CargarEstadoTarea()
@@ -111,8 +125,8 @@ public class Bandeja extends javax.swing.JInternalFrame {
         spMain = new javax.swing.JScrollPane();
         main = new javax.swing.JPanel();
         page = new javax.swing.JPanel();
-        labelTitleForm1 = new edu.utp.proyectojsg.views.components.Labels.LabelTitleForm();
-        labelSubTitle1 = new edu.utp.proyectojsg.views.components.Labels.LabelSubTitle();
+        lbtitulo = new edu.utp.proyectojsg.views.components.Labels.LabelTitleForm();
+        lbDescripcion = new edu.utp.proyectojsg.views.components.Labels.LabelSubTitle();
         panelBorder1 = new edu.utp.proyectojsg.views.components.Cards.PanelBorder();
         labelForm1 = new edu.utp.proyectojsg.views.components.Labels.LabelForm();
         txtfiltro = new edu.utp.proyectojsg.views.components.Inputs.CustomTextField();
@@ -140,9 +154,9 @@ public class Bandeja extends javax.swing.JInternalFrame {
         page.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 15, 15));
         page.setPreferredSize(new java.awt.Dimension(900, 800));
 
-        labelTitleForm1.setText("Gestión de Tareas");
+        lbtitulo.setText("Gestión de Tareas");
 
-        labelSubTitle1.setText("Monitorea, Crea y administra tareas para los equipos.");
+        lbDescripcion.setText("Monitorea, Crea y administra tareas para los equipos.");
 
         panelBorder1.setBackground(new java.awt.Color(255, 255, 255));
         panelBorder1.setOpaque(true);
@@ -160,8 +174,18 @@ public class Bandeja extends javax.swing.JInternalFrame {
         cboPrioridad.setFocusable(false);
 
         btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
 
         btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout panelBorder1Layout = new javax.swing.GroupLayout(panelBorder1);
         panelBorder1.setLayout(panelBorder1Layout);
@@ -182,7 +206,7 @@ public class Bandeja extends javax.swing.JInternalFrame {
                         .addComponent(cboEstadoTarea, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(cboPrioridad, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBorder1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -226,26 +250,26 @@ public class Bandeja extends javax.swing.JInternalFrame {
         pageLayout.setHorizontalGroup(
             pageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pageLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(labelSubTitle1, javax.swing.GroupLayout.PREFERRED_SIZE, 357, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(pageLayout.createSequentialGroup()
                 .addGroup(pageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(paginador, javax.swing.GroupLayout.PREFERRED_SIZE, 849, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(btnNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(labelTitleForm1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pTareas, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 855, Short.MAX_VALUE)
                         .addComponent(panelBorder1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(pTareas, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(lbtitulo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 525, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 15, Short.MAX_VALUE))
+            .addGroup(pageLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lbDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 519, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pageLayout.setVerticalGroup(
             pageLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pageLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(labelTitleForm1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(labelSubTitle1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(panelBorder1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -272,13 +296,35 @@ public class Bandeja extends javax.swing.JInternalFrame {
 
     private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
 
-        TareaRegEdit form = new TareaRegEdit();
+        TareaRegEdit form = new TareaRegEdit(null);
         
         DialogHelper.OpenDialog(frmPrincipal, form, "Nueva Tarea");
         
     }//GEN-LAST:event_btnNuevoActionPerformed
 
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        
+        txtfiltro.setText("");
+        cboEstadoTarea.setSelectedIndex(0);
+        cboPrioridad.setSelectedIndex(0);
+        pagina =1;
+        cargarTareas();
+        
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+       
+        pagina =1;
+        cargarTareas();
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    @Override
+    public void update() {
     
+        pagina = 1;
+        cargarTareas();
+        
+    }
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -290,8 +336,8 @@ public class Bandeja extends javax.swing.JInternalFrame {
     private edu.utp.proyectojsg.views.components.Labels.LabelForm labelForm1;
     private edu.utp.proyectojsg.views.components.Labels.LabelForm labelForm2;
     private edu.utp.proyectojsg.views.components.Labels.LabelForm labelForm3;
-    private edu.utp.proyectojsg.views.components.Labels.LabelSubTitle labelSubTitle1;
-    private edu.utp.proyectojsg.views.components.Labels.LabelTitleForm labelTitleForm1;
+    private edu.utp.proyectojsg.views.components.Labels.LabelSubTitle lbDescripcion;
+    private edu.utp.proyectojsg.views.components.Labels.LabelTitleForm lbtitulo;
     private javax.swing.JPanel main;
     private javax.swing.JPanel pTareas;
     private javax.swing.JPanel page;

@@ -8,6 +8,8 @@ import edu.utp.proyectojsg.command.Common.ObtenerComboPridadTareaCommand;
 import edu.utp.proyectojsg.command.IQueryResultCommand;
 import edu.utp.proyectojsg.command.Common.ObtenerComboProfesionCommand;
 import edu.utp.proyectojsg.command.Common.ObtenerComboSupervisorDisponibleCommand;
+import edu.utp.proyectojsg.command.Common.ObtenerTareaEquipoCommand;
+import edu.utp.proyectojsg.command.Common.ObtenerTareasCreadasCommand;
 import edu.utp.proyectojsg.models.ComboListItem;
 import edu.utp.proyectojsg.models.ComboListItemString;
 import edu.utp.proyectojsg.repository.common.CommonRepositoryImpl;
@@ -145,6 +147,43 @@ public class CommonController {
             throw new Exception("Un error ocurrio al tratar de obtener los colaboradores del equipo");
         }
     }
+    
+    
+    public List<ComboListItem> GetTareasCreadasLibres(String filtro)throws Exception
+    {
+        try {
+
+            IQueryResultCommand<List<ComboListItem>> command = new ObtenerTareasCreadasCommand(commonRepository,filtro);
+            command.execute();
+
+            List<ComboListItem> result=  command.getResult();
+
+
+            return result;
+
+        } catch (Exception e) {
+            throw new Exception("Un error ocurrio al tratar de obtener las tareas");
+        }
+    }
+    
+    public List<ComboListItem> GetTareasXEquipo(int equipo)throws Exception
+    {
+        try {
+
+            IQueryResultCommand<List<ComboListItem>> command = new ObtenerTareaEquipoCommand(commonRepository,equipo);
+            command.execute();
+
+            List<ComboListItem> result=  command.getResult();
+
+
+            return result;
+
+        } catch (Exception e) {
+            throw new Exception("Un error ocurrio al tratar de obtener las tareas del equipo");
+        }
+    }
+    
+    
      
      
 }

@@ -56,7 +56,7 @@ public class DialogHelper {
         
         // 5. Crear los botones
         SecondaryButton btnOk = new SecondaryButton();
-        btnOk.setText("Eliminar");
+        btnOk.setText("Confirmar");
         DefaultButton btnNoOk = new DefaultButton();
         btnNoOk.setText("Cancelar");
         

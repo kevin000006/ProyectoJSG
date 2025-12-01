@@ -228,6 +228,69 @@ public class CommonDAOJdbcImpl implements ICommonDAO{
         return resultado;
         
     }
+
+    @Override
+    public List<ComboListItem> finAllTareasCreadas(String filtro) throws SQLException {
+        
+        Connection connection = null;
+        CallableStatement cs = null;
+        ResultSet rs = null;
+        List<ComboListItem> resultado = new ArrayList();
+        
+         try {
+             
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Tarea_ListarCreadasParaCombo(?)");
+            cs.setString(1, filtro);
+            rs = cs.executeQuery();     
+           
+            
+            while (rs.next()) {                
+                resultado.add(mapResultToCombo(rs));                
+            }
+            
+        } finally {
+             if (rs != null) { try { rs.close(); } catch (SQLException e){}}
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+        return resultado;
+        
+    }
+
+    @Override
+    public List<ComboListItem> finAllTareasEquipo(int equipo) throws SQLException {
+       
+        
+        Connection connection = null;
+        CallableStatement cs = null;
+        ResultSet rs = null;
+        List<ComboListItem> resultado = new ArrayList();
+        
+         try {
+             
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Tarea_ListarPorEquipoParaCombo(?)");
+            cs.setInt(1, equipo);
+            rs = cs.executeQuery();     
+           
+            
+            while (rs.next()) {                
+                resultado.add(mapResultToCombo(rs));                
+            }
+            
+        } finally {
+             if (rs != null) { try { rs.close(); } catch (SQLException e){}}
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+        return resultado;
+        
+    }
+    
+    
     
     
     

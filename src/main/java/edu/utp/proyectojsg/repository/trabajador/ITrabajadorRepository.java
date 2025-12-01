@@ -9,5 +9,5 @@ import edu.utp.proyectojsg.repository.IRepository;
 public interface ITrabajadorRepository extends IRepository<EmpleadoModel, String> ,IObservableRepository<EmpleadoModel>{
     
     void toogleBloqueado(String id) throws Exception;
-    
+    boolean iniciarSesion(String usuario, String clave)throws Exception;
 }

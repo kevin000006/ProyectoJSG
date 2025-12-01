@@ -5,6 +5,7 @@ import edu.utp.proyectojsg.command.IQueryResultCommand;
 import edu.utp.proyectojsg.command.trabajador.BloqueoEmpleadoCommand;
 import edu.utp.proyectojsg.command.trabajador.EditarEmpleadoCommand;
 import edu.utp.proyectojsg.command.trabajador.EliminarTrabajadorCommand;
+import edu.utp.proyectojsg.command.trabajador.IniciarSesionCommand;
 import edu.utp.proyectojsg.command.trabajador.NuevoEmpleadoCommand;
 import edu.utp.proyectojsg.command.trabajador.ObtenerTrabajadoresPaginadoCommand;
 import edu.utp.proyectojsg.core.ResponsePaginador;
@@ -78,6 +79,17 @@ public class TrabajadorController {
                     
         } catch (Exception e) {
            throw new Exception(e.getMessage());
+        }
+    }
+    
+    public boolean IniciarSesion(String usuario, String clave)throws Exception
+    {
+        try {
+            IQueryResultCommand<Boolean> command = new IniciarSesionCommand(trabajadorRepository, usuario, clave);
+            command.execute();
+            return command.getResult();
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
         }
     }
     

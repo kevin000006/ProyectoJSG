@@ -1,7 +1,9 @@
 package edu.utp.proyectojsg.views;
 
 import com.formdev.flatlaf.FlatIntelliJLaf;
+import edu.utp.proyectojsg.controller.TrabajadorController;
 import edu.utp.proyectojsg.core.ApplicationContext;
+import edu.utp.proyectojsg.core.DependencyFactory;
 import edu.utp.proyectojsg.models.EmpleadoModel;
 import edu.utp.proyectojsg.models.PerfilModel;
 import javax.swing.JFrame;
@@ -12,10 +14,12 @@ public class login extends javax.swing.JFrame {
 
 
     private dashboard frmPrincipal;
+    private TrabajadorController controller;
     public login() {
         initComponents();
         
         //frmPrincipal = new dashboard();
+        this.controller = DependencyFactory.getInstance().getTrabajadorController();
         this.setLocationRelativeTo(null);         
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
@@ -39,7 +43,6 @@ public class login extends javax.swing.JFrame {
         setMaximumSize(new java.awt.Dimension(1000, 1000));
         setMinimumSize(new java.awt.Dimension(850, 450));
         setUndecorated(true);
-        setPreferredSize(new java.awt.Dimension(850, 450));
         setResizable(false);
         getContentPane().setLayout(new javax.swing.BoxLayout(getContentPane(), javax.swing.BoxLayout.LINE_AXIS));
 
@@ -61,8 +64,7 @@ public class login extends javax.swing.JFrame {
         labelForm1.setText("Usuario");
         labelForm1.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
 
-        txtusuario.setText("Ingrese usuario");
-        txtusuario.setPlaceholder("Ingrese usuario");
+        txtusuario.setPlaceholder("");
 
         labelForm2.setForeground(new java.awt.Color(21, 58, 87));
         labelForm2.setText("Contraseña");
@@ -83,8 +85,7 @@ public class login extends javax.swing.JFrame {
             }
         });
 
-        txtclave.setText("******");
-        txtclave.setPlaceholder("******");
+        txtclave.setPlaceholder("");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -149,10 +150,29 @@ public class login extends javax.swing.JFrame {
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
        
-        EmpleadoModel empleado = new EmpleadoModel();
+        try {
+            String usuario = txtusuario.getText();
+            String clave = txtclave.getText();
+            this.controller.IniciarSesion(usuario, clave);
+            
+            this.setVisible(false);
+            ApplicationContext.getInstance().setDashboardInstance(new dashboard());
+            ApplicationContext.getInstance().getDashboard().setVisible(true);
+            
+        } catch (Exception e) {
+            
+             JOptionPane.showMessageDialog(null,
+                    e.getMessage(),
+                    "Error!!",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        
+        
+        /*EmpleadoModel empleado = new EmpleadoModel();
             
         if(txtusuario.getText().equals("admin"))
         {
+            empleado.setCodigo("70000001");
             empleado.setUsuario("Administrador");
             empleado.setNombre("Junior");
             empleado.setApellido("Mariños");
@@ -179,9 +199,8 @@ public class login extends javax.swing.JFrame {
         }
         
         ApplicationContext.getInstance().setUsuarioSesion(empleado);
-        ApplicationContext.getInstance().setDashboardInstance(new dashboard());
-        this.setVisible(false);
-        ApplicationContext.getInstance().getDashboard().setVisible(true);
+        */
+        
         
         
         

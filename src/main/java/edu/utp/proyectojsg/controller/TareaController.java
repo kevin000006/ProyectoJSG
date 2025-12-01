@@ -1,8 +1,13 @@
 package edu.utp.proyectojsg.controller;
 
+import edu.utp.proyectojsg.command.ICommand;
 import edu.utp.proyectojsg.command.IQueryResultCommand;
+import edu.utp.proyectojsg.command.tarea.CambiarEstadoTareaCommand;
+import edu.utp.proyectojsg.command.tarea.EditarTareaCommand;
+import edu.utp.proyectojsg.command.tarea.NuevaTareaCommand;
 import edu.utp.proyectojsg.command.tarea.ObtenerBitacoraTareaCommand;
 import edu.utp.proyectojsg.command.tarea.ObtenerTareaPaginadoCommand;
+import edu.utp.proyectojsg.command.tarea.TareasActivasEquipoCommand;
 import edu.utp.proyectojsg.core.ResponsePaginador;
 import edu.utp.proyectojsg.models.BitacoraTareaModel;
 import edu.utp.proyectojsg.models.TareaModel;
@@ -32,10 +37,38 @@ public class TareaController {
         }   
      }
      
-     
-     
-     public List<BitacoraTareaModel> GetBitacoraTarea(int tarea) throws Exception
+     public void RegistrarTarea(TareaModel entity)throws Exception
      {
+         try {
+             
+             ICommand command = new NuevaTareaCommand(tareaRespository, entity);
+             command.execute();
+             
+         } catch (Exception e) {
+         }
+     }
+    public void EditarTarea(TareaModel entity)throws Exception
+     {
+         try {
+             
+             ICommand command = new EditarTareaCommand(tareaRespository, entity);
+             command.execute();
+             
+         } catch (Exception e) {
+         }
+     }
+     
+    public void CambiarEstado(int tarea, int estado, String comentario)throws Exception
+    {
+        try {
+             ICommand command = new CambiarEstadoTareaCommand(tareaRespository, tarea, estado, comentario);
+             command.execute();
+        } catch (Exception e) {
+        }
+    }
+     
+    public List<BitacoraTareaModel> GetBitacoraTarea(int tarea) throws Exception
+    {
          try {
             IQueryResultCommand<List<BitacoraTareaModel>> command = 
                 new ObtenerBitacoraTareaCommand(tareaRespository,tarea); 
@@ -45,7 +78,22 @@ public class TareaController {
         } catch (Exception e) {            
          throw new Exception("Un error ocurrio al tratar de obtener la bitacora de la tarea");
         }   
-     }
+    }
+    
+    public List<TareaModel> GetTareasActivasXEquipo(int equipo)throws Exception
+    {
+        try {
+            
+            IQueryResultCommand<List<TareaModel>> command = 
+                    new TareasActivasEquipoCommand(tareaRespository, equipo);
+            
+            command.execute();
+            return command.getResult();
+            
+        } catch (Exception e) {
+            throw new Exception("Un error ocurrio al tratar de obtener las tareas");
+        }
+    }
     
     
 }

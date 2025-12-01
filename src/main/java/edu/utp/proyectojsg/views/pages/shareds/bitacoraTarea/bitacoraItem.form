@@ -177,6 +177,7 @@
                 </Property>
                 <Property name="rows" type="int" value="2"/>
                 <Property name="text" type="java.lang.String" value="El requisito del endpoint ha cambiado y la funcionalidad ser&#xe1; obsoleta. Tarea se cancela."/>
+                <Property name="focusable" type="boolean" value="false"/>
               </Properties>
             </Component>
           </SubComponents>

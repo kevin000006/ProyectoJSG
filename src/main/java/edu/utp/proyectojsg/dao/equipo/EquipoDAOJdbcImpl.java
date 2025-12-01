@@ -2,13 +2,16 @@ package edu.utp.proyectojsg.dao.equipo;
 
 import edu.utp.proyectojsg.core.DatabaseConnectionManager;
 import edu.utp.proyectojsg.core.ResponsePaginador;
+import edu.utp.proyectojsg.models.EmpeladoInEquipoModel;
 import edu.utp.proyectojsg.models.EmpleadoModel;
 import edu.utp.proyectojsg.models.EquipoModel;
+import edu.utp.proyectojsg.models.ProfesionModel;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -153,10 +156,121 @@ public class EquipoDAOJdbcImpl implements IEquipoDAO{
         }
         
     }
+
+    @Override
+    public void AsignarTarea(int equipo, int tarea) throws SQLException {
+    
+        Connection connection = null;
+        CallableStatement cs = null;
+        try {
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Tarea_AsignarEquipoSimple (?,?)");
+            cs.setInt(1, tarea);
+            cs.setInt(2, equipo);
+            cs.executeUpdate();
+        } finally {
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+    }
+
+    @Override
+    public void RemoverTarea(int equipo, int tarea) throws SQLException {
+    
+        Connection connection = null;
+        CallableStatement cs = null;
+        try {
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Tarea_RemoverDeEquipo (?,?)");
+            cs.setInt(1, tarea);
+            cs.setInt(2, equipo);
+            cs.executeUpdate();
+        } finally {
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+    }
+    
+    @Override
+    public List<EmpeladoInEquipoModel> EmpleadosXEquipo(int equipo)throws SQLException
+    {
+        Connection connection = null;
+        CallableStatement cs = null;
+        ResultSet rs = null;
+        List<EmpeladoInEquipoModel> resultado = new ArrayList();
+        
+        
+         try {
+            
+             
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Equipo_ListarTrabajadoresConResumen(?)");
+            cs.setInt(1, equipo);
+            
+            rs = cs.executeQuery();            
+            while (rs.next()) {                
+                resultado.add(mapResultTOEmpleadoEquipo(rs));                
+            }
+            
+        } finally {
+             if (rs != null) { try { rs.close(); } catch (SQLException e){}}
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+        return resultado;
+    }
+
+    @Override
+    public void AsignarResponsableTarea(int equipo, int tarea, String responsable) throws SQLException {
+    
+        Connection connection = null;
+        CallableStatement cs = null;
+        try {
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Tarea_AsignarResponsable (?,?,?)");
+            cs.setInt(1, tarea);
+            cs.setString(2, responsable);
+            cs.setInt(3, equipo);
+            cs.executeUpdate();
+        } finally {
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+    }
     
     
     
     
+    private EmpeladoInEquipoModel mapResultTOEmpleadoEquipo(ResultSet rs)throws SQLException
+    {
+        EmpeladoInEquipoModel entity = new EmpeladoInEquipoModel();
+        entity.setCodigo(rs.getString("trabajador_codigo"));
+        entity.setNombre(rs.getString("trabajador_nombres"));
+        entity.setApellido(rs.getString("trabajador_apellidos"));
+        
+        rs.getString("profesion_nombre");
+        if(!rs.wasNull())
+        {
+            ProfesionModel profesion = new ProfesionModel(
+                    rs.getInt("profesion_codigo"), 
+                    rs.getString("profesion_nombre"),
+                    "",
+                    true);
+            
+            entity.setProfesion(profesion);
+       }else{
+            entity.setProfesion(null);
+       }
+        
+        entity.setTotal_tareas_no_canceladas(rs.getInt("total_tareas_no_canceladas"));
+        entity.setTareas_cerradas(rs.getInt("tareas_cerradas"));
+        
+       return entity;
+    }
     
     
     private EquipoModel mapResultToEquipo(ResultSet rs) throws SQLException

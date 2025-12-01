@@ -30,28 +30,28 @@
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="labelSubTitle1" max="32767" attributes="0"/>
-                  <Component id="labelTitleForm1" pref="445" max="32767" attributes="0"/>
+                  <Component id="lbTitulo" pref="445" max="32767" attributes="0"/>
                   <Component id="jScrollPane1" alignment="0" max="32767" attributes="0"/>
                   <Group type="102" alignment="1" attributes="0">
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="labelForm1" min="-2" max="-2" attributes="0"/>
                           <Component id="labelForm2" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="jComboBox1" alignment="0" pref="200" max="32767" attributes="0"/>
+                          <Component id="cboPrioridad" alignment="0" pref="200" max="32767" attributes="0"/>
                           <Component id="labelForm3" alignment="0" max="32767" attributes="0"/>
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="labelForm4" pref="200" max="32767" attributes="0"/>
-                          <Component id="jDateChooser1" max="32767" attributes="0"/>
+                          <Component id="jDateFechaLimite" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                   <Group type="102" attributes="0">
                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                      <Component id="defaultButton1" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnCancelar" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="secondaryButton1" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnGuardar" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <Component id="customTextField1" alignment="0" max="32767" attributes="0"/>
+                  <Component id="txtNombre" alignment="0" max="32767" attributes="0"/>
               </Group>
           </Group>
           <Component id="jSeparator1" alignment="0" max="32767" attributes="0"/>
@@ -61,13 +61,13 @@
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="labelTitleForm1" min="-2" max="-2" attributes="0"/>
+              <Component id="lbTitulo" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
               <Component id="labelSubTitle1" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
               <Component id="labelForm1" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="customTextField1" min="-2" max="-2" attributes="0"/>
+              <Component id="txtNombre" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="labelForm2" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -80,26 +80,26 @@
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <Component id="jDateChooser1" pref="32" max="32767" attributes="0"/>
+                      <Component id="jDateFechaLimite" pref="32" max="32767" attributes="0"/>
                       <EmptySpace min="-2" pref="106" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" attributes="0">
-                      <Component id="jComboBox1" min="-2" pref="32" max="-2" attributes="0"/>
+                      <Component id="cboPrioridad" min="-2" pref="32" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
                   </Group>
               </Group>
               <Component id="jSeparator1" min="-2" pref="14" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="secondaryButton1" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="defaultButton1" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnGuardar" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnCancelar" min="-2" max="-2" attributes="0"/>
               </Group>
           </Group>
       </Group>
     </DimensionLayout>
   </Layout>
   <SubComponents>
-    <Component class="edu.utp.proyectojsg.views.components.Labels.LabelTitleForm" name="labelTitleForm1">
+    <Component class="edu.utp.proyectojsg.views.components.Labels.LabelTitleForm" name="lbTitulo">
       <Properties>
         <Property name="text" type="java.lang.String" value="Registrar Nueva Tarea"/>
       </Properties>
@@ -114,7 +114,7 @@
         <Property name="text" type="java.lang.String" value="Nombre de tarea"/>
       </Properties>
     </Component>
-    <Component class="edu.utp.proyectojsg.views.components.Inputs.CustomTextField" name="customTextField1">
+    <Component class="edu.utp.proyectojsg.views.components.Inputs.CustomTextField" name="txtNombre">
     </Component>
     <Component class="edu.utp.proyectojsg.views.components.Labels.LabelForm" name="labelForm2">
       <Properties>
@@ -134,7 +134,7 @@
 
       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
       <SubComponents>
-        <Component class="edu.utp.proyectojsg.views.components.Inputs.CustomTextArea" name="customTextArea1">
+        <Component class="edu.utp.proyectojsg.views.components.Inputs.CustomTextArea" name="txtDescripcion">
           <Properties>
             <Property name="columns" type="int" value="20"/>
             <Property name="rows" type="int" value="3"/>
@@ -147,40 +147,41 @@
         <Property name="text" type="java.lang.String" value="Prioridad"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="jComboBox1">
+    <Component class="javax.swing.JComboBox" name="cboPrioridad">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="4">
-            <StringItem index="0" value="Item 1"/>
-            <StringItem index="1" value="Item 2"/>
-            <StringItem index="2" value="Item 3"/>
-            <StringItem index="3" value="Item 4"/>
-          </StringArray>
+          <StringArray count="0"/>
         </Property>
         <Property name="focusable" type="boolean" value="false"/>
       </Properties>
       <AuxValues>
-        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;ComboListItem&gt;"/>
       </AuxValues>
     </Component>
     <Component class="edu.utp.proyectojsg.views.components.Labels.LabelForm" name="labelForm4">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Fecha Limite Tentativa"/>
+        <Property name="text" type="java.lang.String" value="Fecha Limite Estimada"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JSeparator" name="jSeparator1">
     </Component>
-    <Component class="edu.utp.proyectojsg.views.components.Buttons.SecondaryButton" name="secondaryButton1">
+    <Component class="edu.utp.proyectojsg.views.components.Buttons.SecondaryButton" name="btnGuardar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Guardar Cambios"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGuardarActionPerformed"/>
+      </Events>
     </Component>
-    <Component class="edu.utp.proyectojsg.views.components.Buttons.DefaultButton" name="defaultButton1">
+    <Component class="edu.utp.proyectojsg.views.components.Buttons.DefaultButton" name="btnCancelar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Cancelar"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCancelarActionPerformed"/>
+      </Events>
     </Component>
-    <Component class="com.toedter.calendar.JDateChooser" name="jDateChooser1">
+    <Component class="com.toedter.calendar.JDateChooser" name="jDateFechaLimite">
     </Component>
   </SubComponents>
 </Form>

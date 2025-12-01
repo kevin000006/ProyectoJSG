@@ -13,6 +13,7 @@ public class EquipoItemCard extends javax.swing.JPanel {
         initComponents();
         
         this.equipo = _equipo;
+        btnAsignarTareas.setVisible(false);
         cargarInfoCard();
     }
 

@@ -11,4 +11,9 @@ public interface ITareaDAO extends  IGenericDAO<TareaModel, Integer>{
     
     List<BitacoraTareaModel> finAllBitacoraTarea(int tarea)throws SQLException;
     
+    void CambiarEstadoTarea(int tarea, int nuevoEstado, String comentario)throws SQLException;
+    
+    List<TareaModel> ListarTareasActivasXEquipo(int equipo)throws SQLException;
+    
+    
 }

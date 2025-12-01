@@ -1,5 +1,6 @@
 package edu.utp.proyectojsg.dao.tarea;
 
+import edu.utp.proyectojsg.core.ApplicationContext;
 import edu.utp.proyectojsg.core.DatabaseConnectionManager;
 import edu.utp.proyectojsg.core.ResponsePaginador;
 import edu.utp.proyectojsg.models.BitacoraTareaModel;
@@ -25,7 +26,24 @@ public class TareaDAOJdbcImpl implements ITareaDAO{
 
     @Override
     public void save(TareaModel entity) throws SQLException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    
+        Connection connection = null;
+        CallableStatement cs = null;
+        try {
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Tarea_Crear (?,?,?,?,?,?)");
+            cs.setString(1, entity.getNombre());
+            cs.setString(2, entity.getDescripcion());
+            cs.setTimestamp(3, Timestamp.valueOf(entity.getFechaLimite()));
+            cs.setInt(4, entity.getPrioridad().getCodigo());
+            cs.setInt(5, ApplicationContext.getInstance().getEquipoContext().getId());
+            cs.setString(6,ApplicationContext.getInstance().getSesion().getCodigo());
+            
+            cs.executeUpdate();
+        } finally {
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }        
     }
 
     @Override
@@ -40,13 +58,55 @@ public class TareaDAOJdbcImpl implements ITareaDAO{
 
     @Override
     public void update(TareaModel entity) throws SQLException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        
+        Connection connection = null;
+        CallableStatement cs = null;
+        try {
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Tarea_Actualizar (?,?,?,?,?)");
+            cs.setInt(1, entity.getCodigo());
+            cs.setString(2, entity.getNombre());
+            cs.setString(3, entity.getDescripcion());
+            cs.setInt(4, entity.getPrioridad().getCodigo());
+            cs.setTimestamp(5, Timestamp.valueOf(entity.getFechaLimite()));
+            
+              
+            cs.executeUpdate();
+        } finally {
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }   
+        
     }
 
     @Override
     public void delete(Integer id) throws SQLException {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
+
+    @Override
+    public void CambiarEstadoTarea(int tarea, int nuevoEstado, String comentario) throws SQLException {
+    
+        Connection connection = null;
+        CallableStatement cs = null;
+        try {
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Tarea_CambiarEstadoConBitacora (?,?,?,?)");
+            cs.setInt(1, tarea);
+            cs.setInt(2, nuevoEstado);
+            cs.setString(3, ApplicationContext.getInstance().getSesion().getCodigo());
+            cs.setString(4, comentario);
+            
+              
+            cs.executeUpdate();
+        } finally {
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        } 
+    
+    }
+    
+    
 
     @Override
     public ResponsePaginador<TareaModel> findAllPagination(String filter, int page, int pageItems) throws SQLException {
@@ -58,6 +118,12 @@ public class TareaDAOJdbcImpl implements ITareaDAO{
         
         
          try {
+             
+            int equipo = 0;
+            if(ApplicationContext.getInstance().getEquipoContext() != null)
+            {
+                equipo = ApplicationContext.getInstance().getEquipoContext().getId();
+            }
             
             String[] filtros = filter.split("\\|");
             String filtro = filtros[0];
@@ -67,20 +133,21 @@ public class TareaDAOJdbcImpl implements ITareaDAO{
              
             connection = DatabaseConnectionManager.getInstance().getConnection();
             // Llamada al Stored Procedure
-            cs = connection.prepareCall("call SP_Tarea_Paginado(?,?,?,?,?,?)");
+            cs = connection.prepareCall("call SP_Tarea_Paginado(?,?,?,?,?,?,?)");
             cs.setString(1, filtro);
             cs.setInt(2, estadoTarea);
             cs.setInt(3, prioridadTarea);
-            cs.setInt(4, page);
-            cs.setInt(5, pageItems);
-            cs.registerOutParameter(6, Types.INTEGER);
+            cs.setInt(4, equipo);
+            cs.setInt(5, page);
+            cs.setInt(6, pageItems);
+            cs.registerOutParameter(7, Types.INTEGER);
             
             rs = cs.executeQuery();            
             while (rs.next()) {                
                 resultado.getData().add(mapResultToTarea(rs));                
             }
             
-            resultado.setTotal(cs.getInt(6));
+            resultado.setTotal(cs.getInt(7));
             
         } finally {
              if (rs != null) { try { rs.close(); } catch (SQLException e){}}
@@ -120,6 +187,36 @@ public class TareaDAOJdbcImpl implements ITareaDAO{
         return resultado; 
         
     }
+    
+    public List<TareaModel> ListarTareasActivasXEquipo(int equipo)throws SQLException
+    {
+        Connection connection = null;
+        CallableStatement cs = null;
+        ResultSet rs = null;
+        List<TareaModel> resultado = new ArrayList();
+        
+        
+         try {
+                        
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Equipo_ListarTareasActivas(?)");            
+            cs.setInt(1, equipo);
+            
+            rs = cs.executeQuery();            
+            while (rs.next()) {                
+                resultado.add(mapResultToTarea(rs));                
+            }
+            
+        } finally {
+             if (rs != null) { try { rs.close(); } catch (SQLException e){}}
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+        return resultado; 
+    }
+    
+    
     
     private BitacoraTareaModel mapResultToBitacoraTarea(ResultSet rs) throws SQLException
     {

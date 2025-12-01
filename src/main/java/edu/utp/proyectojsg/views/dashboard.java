@@ -6,6 +6,7 @@ package edu.utp.proyectojsg.views;
 
 import com.formdev.flatlaf.FlatIntelliJLaf;
 import edu.utp.proyectojsg.core.ApplicationContext;
+import edu.utp.proyectojsg.models.ComboListItem;
 import edu.utp.proyectojsg.views.components.MenuItem;
 import edu.utp.proyectojsg.views.pages.admin.Maestras.EstadosTarea;
 import edu.utp.proyectojsg.views.pages.admin.Maestras.PrioridadeTarea;
@@ -41,6 +42,22 @@ public class dashboard extends javax.swing.JFrame {
         userName.setText(ApplicationContext.getInstance().getSesion().toString());
         userRol.setText(ApplicationContext.getInstance().getSesion().getPerfil().getNombre());
         hUserName.setText("Hola, "+ApplicationContext.getInstance().getSesion().toString());
+        lbUltimoIngreso.setText("Ultimo Ingreso: "+ApplicationContext.getInstance().getSesion().getUltimaFechaIngresoFormateada());
+        
+        if(ApplicationContext.getInstance().getSesion().getPerfil().getCodigo() == 1)
+        {
+            sectionEquipo.setVisible(false);
+        }else{
+            
+            cboMisEquipos.removeAll();
+            for (ComboListItem equipo : ApplicationContext.getInstance().getMisEquipos()) {                                
+                cboMisEquipos.addItem(equipo);
+            }
+            
+            sectionEquipo.setVisible(true);
+            
+            
+        }
         
         setLocationRelativeTo(null);
         Border shadowHeader = BorderFactory.createMatteBorder(0, 0, 1, 0,
@@ -79,14 +96,33 @@ public class dashboard extends javax.swing.JFrame {
                 pageInit = null;
         }
         
-        
+        ShowPage(pageInit);
         for(JComponent comp : opcioens)
         {
             menu.add(comp);
         }
         
-        ShowPage(pageInit);
         
+        
+    }
+    
+    private void CargarPaginaInicio()
+    {
+        JInternalFrame pageInit;
+        switch (ApplicationContext.getInstance().getSesion().getPerfil().getCodigo()) {
+            case 1:                 
+                 pageInit = new principal();
+                break;
+            case 2:
+                 pageInit = new principalSupervisor();
+                break;
+            case 3:
+                 pageInit = new principalTrabajador();
+                break;
+            default:
+                pageInit = null;
+        }
+         ShowPage(pageInit);
     }
 
    
@@ -99,13 +135,13 @@ public class dashboard extends javax.swing.JFrame {
     {              
         List<JComponent> opcioens = new ArrayList<>();
         
-        opcioens.add(new MenuItem("/images/menu-icon-default.png","Mis Pendientes",
+        opcioens.add(new MenuItem("/images/menu-icon-default.png","Mis Tareas",
                 ActionListener ->{ this.ShowPage(new principalTrabajador());}
         ));
 
-        opcioens.add(new MenuItem("/images/menu-icon-default.png","Tareas Completadas",
+        /*opcioens.add(new MenuItem("/images/menu-icon-default.png","Tareas Completadas",
                 ActionListener ->{ this.ShowPage(new principalTrabajador());}
-        ));
+        ));*/
         
         opcioens.add(new MenuItem("/images/menu-icon-default.png","Cambiar Contraseña",
                 ActionListener ->{ this.ShowPage(new principalTrabajador());}
@@ -121,11 +157,11 @@ public class dashboard extends javax.swing.JFrame {
         opcioens.add(new MenuItem("/images/menu-icon-default.png","Principal",
                 ActionListener ->{ this.ShowPage(new principalSupervisor());}
         ));
-
-        opcioens.add(new MenuItem("/images/menu-icon-default.png","Tareas Historicas",
-                ActionListener ->{ this.ShowPage(new principalSupervisor());}
-        ));
         
+        opcioens.add(new MenuItem("/images/menu-icon-default.png","Gestionar Mis Tareas",
+           ActionListener ->{ this.ShowPage(new Bandeja());}
+        ));
+
          opcioens.add(new MenuItem("/images/menu-icon-default.png","Cambiar Contraseña",
                 ActionListener ->{ this.ShowPage(new principalSupervisor());}
         ));
@@ -167,9 +203,10 @@ public class dashboard extends javax.swing.JFrame {
         ActionListener ->{ this.ShowPage(new PrioridadeTarea());}
         ));
         
+        /*
         opcioens.add(getTitleGroupMenu("SEGURIDAD"));
         opcioens.add(new MenuItem("/images/menu-icon-default.png","Perfiles",null));
-        
+        */
         
         return opcioens;
     }
@@ -229,6 +266,10 @@ public class dashboard extends javax.swing.JFrame {
         hInfoUser = new javax.swing.JPanel();
         hUserIcon = new javax.swing.JLabel();
         hUserName = new javax.swing.JLabel();
+        sectionEquipo = new javax.swing.JPanel();
+        labelForm1 = new edu.utp.proyectojsg.views.components.Labels.LabelForm();
+        cboMisEquipos = new javax.swing.JComboBox<>();
+        btnCambiarEquipo = new edu.utp.proyectojsg.views.components.Buttons.SecondaryButton();
         escritorio = new javax.swing.JDesktopPane();
         sidebar = new edu.utp.proyectojsg.views.components.sidebar();
         sInfoUser = new javax.swing.JPanel();
@@ -237,6 +278,7 @@ public class dashboard extends javax.swing.JFrame {
         sUserData = new javax.swing.JPanel();
         userName = new javax.swing.JLabel();
         userRol = new javax.swing.JLabel();
+        lbUltimoIngreso = new javax.swing.JLabel();
         menu = new javax.swing.JPanel();
         sSalir = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -277,6 +319,43 @@ public class dashboard extends javax.swing.JFrame {
 
         header.add(hInfoUser, java.awt.BorderLayout.EAST);
 
+        labelForm1.setText("Mis Equipos:");
+
+        cboMisEquipos.setFocusable(false);
+
+        btnCambiarEquipo.setText("Ir");
+        btnCambiarEquipo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCambiarEquipoActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout sectionEquipoLayout = new javax.swing.GroupLayout(sectionEquipo);
+        sectionEquipo.setLayout(sectionEquipoLayout);
+        sectionEquipoLayout.setHorizontalGroup(
+            sectionEquipoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sectionEquipoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(labelForm1, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cboMisEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnCambiarEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(113, Short.MAX_VALUE))
+        );
+        sectionEquipoLayout.setVerticalGroup(
+            sectionEquipoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sectionEquipoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(sectionEquipoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(labelForm1, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
+                    .addComponent(cboMisEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCambiarEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
+
+        header.add(sectionEquipo, java.awt.BorderLayout.CENTER);
+
         getContentPane().add(header, java.awt.BorderLayout.NORTH);
 
         escritorio.setBackground(new java.awt.Color(246, 247, 248));
@@ -285,7 +364,7 @@ public class dashboard extends javax.swing.JFrame {
         escritorio.setLayout(escritorioLayout);
         escritorioLayout.setHorizontalGroup(
             escritorioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 567, Short.MAX_VALUE)
+            .addGap(0, 701, Short.MAX_VALUE)
         );
         escritorioLayout.setVerticalGroup(
             escritorioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -333,6 +412,11 @@ public class dashboard extends javax.swing.JFrame {
         userRol.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         sUserData.add(userRol, java.awt.BorderLayout.CENTER);
 
+        lbUltimoIngreso.setFont(new java.awt.Font("Segoe UI", 2, 10)); // NOI18N
+        lbUltimoIngreso.setForeground(new java.awt.Color(255, 102, 102));
+        lbUltimoIngreso.setText("Ultimo Ingreso: 2025-11-25 08:25:55");
+        sUserData.add(lbUltimoIngreso, java.awt.BorderLayout.PAGE_END);
+
         sInfoUser.add(sUserData, java.awt.BorderLayout.CENTER);
 
         sidebar.add(sInfoUser, java.awt.BorderLayout.NORTH);
@@ -377,6 +461,18 @@ public class dashboard extends javax.swing.JFrame {
         
     }//GEN-LAST:event_sSalirMouseClicked
 
+    private void btnCambiarEquipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarEquipoActionPerformed
+      
+        ApplicationContext.getInstance().setEquipoContext(
+         (ComboListItem)cboMisEquipos.getSelectedItem()
+        );
+        
+        CargarPaginaInicio();
+        
+        
+        
+    }//GEN-LAST:event_btnCambiarEquipoActionPerformed
+
    
     
     public static void main(String args[]) {
@@ -398,6 +494,8 @@ public class dashboard extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private edu.utp.proyectojsg.views.components.Buttons.SecondaryButton btnCambiarEquipo;
+    private javax.swing.JComboBox<ComboListItem> cboMisEquipos;
     private javax.swing.JDesktopPane escritorio;
     private javax.swing.JPanel hInfoUser;
     private javax.swing.JPanel hLogo;
@@ -406,12 +504,15 @@ public class dashboard extends javax.swing.JFrame {
     private javax.swing.JPanel header;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private edu.utp.proyectojsg.views.components.Labels.LabelForm labelForm1;
+    private javax.swing.JLabel lbUltimoIngreso;
     private javax.swing.JLabel logo;
     private javax.swing.JPanel menu;
     private javax.swing.JPanel sImgUser;
     private javax.swing.JPanel sInfoUser;
     private javax.swing.JPanel sSalir;
     private javax.swing.JPanel sUserData;
+    private javax.swing.JPanel sectionEquipo;
     private edu.utp.proyectojsg.views.components.sidebar sidebar;
     private javax.swing.JLabel userIcon;
     private javax.swing.JLabel userName;
