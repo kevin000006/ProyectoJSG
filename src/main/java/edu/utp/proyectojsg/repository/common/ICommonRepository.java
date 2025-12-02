@@ -19,5 +19,5 @@ public interface ICommonRepository {
     List<ComboListItem> finAllTareasCreadas(String filtro)throws Exception;
     List<ComboListItem> finAllTareasEquipo(int equipo)throws Exception;
     
-    
+    List<ComboListItem> finAllFlujoDestino(int estadoOrigen, int perfil) throws Exception;
 }

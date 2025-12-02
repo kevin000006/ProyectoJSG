@@ -76,10 +76,7 @@ public class EquipoRepositoryImpl  extends ObservableRepository  implements IEqu
         return this.dao.EmpleadosXEquipo(equipo);
     }
 
-    @Override
-    public void AsignarResponsableTarea(int equipo, int tarea, String responsable) throws Exception {
-         this.dao.AsignarResponsableTarea(equipo, tarea, responsable);
-    }
+   
     
     
     

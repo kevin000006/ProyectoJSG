@@ -10,6 +10,7 @@ import edu.utp.proyectojsg.models.ComboListItemString;
 import edu.utp.proyectojsg.models.EmpeladoInEquipoModel;
 import edu.utp.proyectojsg.models.EstadoTareaHelper;
 import edu.utp.proyectojsg.models.TareaModel;
+import edu.utp.proyectojsg.repository.IDataObserver;
 import edu.utp.proyectojsg.views.helpers.CommonHelper;
 import java.util.List;
 import javax.swing.Box;
@@ -17,7 +18,7 @@ import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
 
 
-public class principalSupervisor extends javax.swing.JInternalFrame {
+public class principalSupervisor extends javax.swing.JInternalFrame implements IDataObserver{
 
     private CommonController commonController;
     private TareaController tareaController;
@@ -30,11 +31,12 @@ public class principalSupervisor extends javax.swing.JInternalFrame {
         CommonHelper.setModernScrroll(spMain);
         commonController = DependencyFactory.getInstance().getCommonController();
         tareaController = DependencyFactory.getInstance().getTareaController();
+        tareaController.tareaRespository.addObserver(this);
         equipoController = DependencyFactory.getInstance().getEquipoController();
               
        CargarMisTrabajadores();
        CargarTareasEquipo();
-       CargarTareasDetallada();
+       CargarTareasPrincipal();
        CargarColaboradoresTareas();
     }
     
@@ -45,7 +47,7 @@ public class principalSupervisor extends javax.swing.JInternalFrame {
             int equipo = ApplicationContext.getInstance().getEquipoContext().getId();
             
             List<EmpeladoInEquipoModel> empleados = equipoController.GetEmpleadoXEquipo(equipo);
-            
+            pEquipo.removeAll();
             for (EmpeladoInEquipoModel empleado : empleados) {
                 pEquipo.add(Box.createVerticalStrut(5));
                 ColaboradorSupervisorItem item = new ColaboradorSupervisorItem(empleado);
@@ -53,17 +55,18 @@ public class principalSupervisor extends javax.swing.JInternalFrame {
                 pEquipo.add(item);
                 pEquipo.add(Box.createVerticalStrut(5));
             }
-            
+            pEquipo.revalidate();
+            pEquipo.repaint();
         } catch (Exception e) {
         }
     }
 
-    private void CargarTareasDetallada()
+    public void CargarTareasPrincipal()
     {
         try {
             
             List<TareaModel> tareas =tareaController.GetTareasActivasXEquipo(ApplicationContext.getInstance().getEquipoContext().getId());
-            
+            pTareas.removeAll();
             for (TareaModel tarea : tareas) {
                 pTareas.add(Box.createVerticalStrut(5));
                 TareaSupervisorItem item = new TareaSupervisorItem(tarea);
@@ -71,7 +74,8 @@ public class principalSupervisor extends javax.swing.JInternalFrame {
                 pTareas.add(item);
                 pTareas.add(Box.createVerticalStrut(5));
             }
-            
+            pTareas.revalidate();
+            pTareas.repaint();
             
         } catch (Exception e) {
         }
@@ -306,19 +310,21 @@ public class principalSupervisor extends javax.swing.JInternalFrame {
             int equipo = ApplicationContext.getInstance().getEquipoContext().getId();
             String responsable = trabajadorSelected.getId();
             
-            equipoController.AsignarResponsableTarea(equipo, tarea, responsable);
+            tareaController.AsignarResponsableTarea(equipo, tarea, responsable);
             
             tareaController.CambiarEstado(tarea, EstadoTareaHelper.ASIGNADA, "Tarea Asignada a : " + trabajadorSelected.getText());
             
             tareaController.CambiarEstado(tarea, EstadoTareaHelper.PENDIENTE, txtComentario.getText());
             
-            CargarTareasDetallada();
-            CargarColaboradoresTareas();
+           
             txtComentario.setText("");
              JOptionPane.showMessageDialog(null,
                     "Tarea fue asignada con exito",
                     "Error!!",
                     JOptionPane.INFORMATION_MESSAGE);
+             
+            /*CargarTareasPrincipal();
+            CargarColaboradoresTareas();*/
             
         } catch (Exception e) {
              JOptionPane.showMessageDialog(null,
@@ -330,6 +336,15 @@ public class principalSupervisor extends javax.swing.JInternalFrame {
         
     }//GEN-LAST:event_btnAsignarActionPerformed
 
+    @Override
+    public void update() {
+      
+        CargarTareasPrincipal();
+        CargarColaboradoresTareas();
+    }
+
+    
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private edu.utp.proyectojsg.views.components.Buttons.PrimaryButton btnAsignar;

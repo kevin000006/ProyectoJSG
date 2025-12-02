@@ -31,12 +31,4 @@ public class EstadoTareaHelper {
     public static final int CERRADA = 8;
  
     
-    public List<ComboListItem> getEstadosPermitidos(int etadoActual)
-    {
-        List<ComboListItem> resultado = new ArrayList();
-        
-        
-        return resultado;
-    }
-    
 }

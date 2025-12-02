@@ -3,6 +3,7 @@ package edu.utp.proyectojsg.controller;
 import edu.utp.proyectojsg.command.Common.ObtenerColaboradoresDisponiblesCommand;
 import edu.utp.proyectojsg.command.Common.ObtenerColaboradoresEquipoCommand;
 import edu.utp.proyectojsg.command.Common.ObtenerComboEstadoTareaCommand;
+import edu.utp.proyectojsg.command.Common.ObtenerComboEstadosDestinoCommand;
 import edu.utp.proyectojsg.command.Common.ObtenerComboPerfilCommand;
 import edu.utp.proyectojsg.command.Common.ObtenerComboPridadTareaCommand;
 import edu.utp.proyectojsg.command.IQueryResultCommand;
@@ -183,7 +184,16 @@ public class CommonController {
         }
     }
     
-    
+    public List<ComboListItem> GetEstadosDestinoTarea(int prefil, int estado) throws Exception
+    {
+        try {
+            IQueryResultCommand<List<ComboListItem>> command = new ObtenerComboEstadosDestinoCommand(commonRepository, estado, prefil);
+           command.execute();
+           return command.getResult();
+        } catch (Exception e) {
+             throw new Exception(e.getMessage());
+        }
+    }
      
      
 }

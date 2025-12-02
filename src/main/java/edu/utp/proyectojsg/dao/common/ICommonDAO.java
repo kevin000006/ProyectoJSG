@@ -21,4 +21,7 @@ public interface ICommonDAO {
     List<ComboListItem> finAllTareasEquipo(int equipo)throws SQLException;
     
     
+    List<ComboListItem> finAllFlujoDestino(int estadoOrigen,int perfil)throws SQLException;
+    
+    
 }

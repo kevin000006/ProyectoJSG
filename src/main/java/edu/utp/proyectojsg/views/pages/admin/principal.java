@@ -1,10 +1,15 @@
 
 package edu.utp.proyectojsg.views.pages.admin;
 
+import edu.utp.proyectojsg.controller.TareaController;
+import edu.utp.proyectojsg.core.DependencyFactory;
+import edu.utp.proyectojsg.models.DashboardResumen;
 import edu.utp.proyectojsg.views.helpers.CommonHelper;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.util.List;
+import javax.swing.JOptionPane;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -18,61 +23,75 @@ import org.jfree.data.general.DefaultPieDataset;
 
 public class principal extends javax.swing.JInternalFrame {
 
-
+     DashboardResumen data;
+    private TareaController controller;
     public principal() {
         initComponents();
         
         CommonHelper.setModernScrroll(spMain);
-        
-        this.cargarGraficos();
-        cdProceso.setData("En Proceso", "20 Actividades", "En ejecución actualmente.", null);
-        cdPendientes.setData("Pendientes", "45 Actividades", "Aún no han comenzado.", null);
-        cdTerminadas.setData("Terminados", "33 Actividades", "Finalizadas y cerradas.", null);
+        controller = DependencyFactory.getInstance().getTareaController();
+        CargarDataDashboard();
+       
         
     }
 
 
     
-    
+    private void CargarDataDashboard(){
+        try {
+            
+            data = controller.ObtenerDatosDashboard();
+        
+            
+            cdProceso.setData("En Proceso", String.valueOf(data.getTotalEnProgreso())+" Actividades", "En ejecución actualmente.", null);
+            cdPendientes.setData("Pendientes", String.valueOf(data.getTotalPendientes())+" Actividades", "Aún no han comenzado.", null);
+            cdTerminadas.setData("Terminados", String.valueOf(data.getTotalCerradas())+" Actividades", "Finalizadas y cerradas.", null);
+            
+            pGraf1.add(getChartPrioridades(data.getPrioridades()));
+            pGraf2.add(getChartTendencia4Meses(data.getTendenciaCierre()));
+            pGraf3.add(getChartDesempeñoEquipos(data.getTareasPorEquipo()));
+           
+            
+            this.cargarGraficos();
+        } catch (Exception e) {
+             JOptionPane.showMessageDialog(null,
+                    e.getMessage(),
+                    "Error!!",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+   
+    }
     
     
     
     private void cargarGraficos()
     {
         
-        pGraf1.add(getChartPrioridades());
+      
                 
-        pGraf2.add(getChartTendencia4Meses());
+       
         
-        pGraf3.add(getChartDesempeñoResponsable());
+        
         
     }
     
-    private static ChartPanel getChartDesempeñoResponsable()
+    private static ChartPanel getChartDesempeñoEquipos(List<DashboardResumen.TareasPorEquipo> datos)
     {
         // 1. Dataset para Línea/Barra: DefaultCategoryDataset (Serie, Valor, Categoría)
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
         
-        // Serie 1: Tareas Asignadas (Total)
-        dataset.addValue(80, "Asignadas", "Usuario A");
-        dataset.addValue(120, "Asignadas", "Usuario B");
-        dataset.addValue(95, "Asignadas", "Usuario C");
-        dataset.addValue(65, "Asignadas", "Usuario D");
-        dataset.addValue(50, "Asignadas", "Usuario E");
-        dataset.addValue(40, "Asignadas", "Usuario F");
-
-        // Serie 2: Tareas Completadas
-        dataset.addValue(65, "Completadas", "Usuario A");
-        dataset.addValue(100, "Completadas", "Usuario B");
-        dataset.addValue(70, "Completadas", "Usuario C");
-        dataset.addValue(20, "Completadas", "Usuario D");
-        dataset.addValue(35, "Completadas", "Usuario E");
-        dataset.addValue(10, "Completadas", "Usuario F");
+        for (DashboardResumen.TareasPorEquipo dato : datos) {
+            
+            dataset.addValue(dato.getTareasActivas(), "Asignadas", dato.getEquipoNombre());
+            dataset.addValue(dato.getTareasCerradasTotales(), "Completadas", dato.getEquipoNombre());
+        }
+        
+        
         
         // 2. Crear el Gráfico de Barras
         JFreeChart chart = ChartFactory.createBarChart(
-            "Desempeño por Responsable",
-            "Responsable",     // Etiqueta del Eje X
+            "Desempeño por Equipos",
+            "Equipo",     // Etiqueta del Eje X
             "Cantidad",        // Etiqueta del Eje Y
             dataset,
             PlotOrientation.VERTICAL,
@@ -105,16 +124,18 @@ public class principal extends javax.swing.JInternalFrame {
     }
     
     
-    private static ChartPanel getChartTendencia4Meses()
+    private static ChartPanel getChartTendencia4Meses(List<DashboardResumen.CerradasPorMes> tendencias)
     {
         // 1. Dataset para Línea/Barra: DefaultCategoryDataset (Serie, Valor, Categoría)
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
         
         // Simulación de tareas completadas a lo largo de 4 meses
-        dataset.addValue(50, "Completadas", "Ene");
-        dataset.addValue(75, "Completadas", "Feb");
-        dataset.addValue(60, "Completadas", "Mar");
-        dataset.addValue(90, "Completadas", "Abr");
+        for (DashboardResumen.CerradasPorMes tendencia : tendencias) {
+            dataset.addValue(tendencia.getTareasCerradasMes(), "Completadas", tendencia.getMesCierre());
+        }
+        
+        
+      
 
         // 2. Crear el Gráfico de Líneas
         JFreeChart chart = ChartFactory.createLineChart(
@@ -149,18 +170,23 @@ public class principal extends javax.swing.JInternalFrame {
         return chartPanel;
     }
     
-    private static ChartPanel getChartPrioridades()
+    private static ChartPanel getChartPrioridades(List<DashboardResumen.PrioridadPorcentaje> prioridades)
     {
         // 1. Dataset para Anillo/Pastel: DefaultPieDataset (Categoría y Valor)
         DefaultPieDataset dataset = new DefaultPieDataset();
         // Datos de ejemplo: Conteo de tareas no finalizadas por prioridad
-        dataset.setValue("Prioridad Alta (35%)", 50);
-        dataset.setValue("Prioridad Media (45%)", 65);
-        dataset.setValue("Prioridad Baja (20%)", 30); // Total de 145 tareas pendientes
+        
+        
+        for (DashboardResumen.PrioridadPorcentaje prioridad : prioridades) {
+            dataset.setValue("Prioridad "+prioridad.getPrioridadNombre()+" ("+String.valueOf(prioridad.getPorcentaje())+"%)", prioridad.getCantidadTareas());
+        }
+        
+        //dataset.setValue("Prioridad Media (45%)", 65);
+        //dataset.setValue("Prioridad Baja (20%)", 30); // Total de 145 tareas pendientes
 
         // 2. Crear el Gráfico de Anillo
         JFreeChart chart = ChartFactory.createRingChart(
-            "Prioridad de Tareas Pendientes", // Título
+            "Prioridad de Tareas Totales", // Título
             dataset,
             true,  // Mostrar Leyenda
             true,  // Mostrar Tooltips

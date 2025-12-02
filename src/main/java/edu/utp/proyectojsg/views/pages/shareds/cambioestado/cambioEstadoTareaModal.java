@@ -1,17 +1,64 @@
 
-package edu.utp.proyectojsg.views.pages.shareds.bitacoraTarea;
+package edu.utp.proyectojsg.views.pages.shareds.cambioestado;
 
+import edu.utp.proyectojsg.controller.CommonController;
+import edu.utp.proyectojsg.controller.TareaController;
+import edu.utp.proyectojsg.core.ApplicationContext;
+import edu.utp.proyectojsg.core.DependencyFactory;
 import edu.utp.proyectojsg.models.ComboListItem;
+import edu.utp.proyectojsg.models.TareaModel;
 import edu.utp.proyectojsg.views.helpers.DialogHelper;
+import java.awt.Color;
+import java.util.List;
+import javax.swing.JOptionPane;
 
 
 public class cambioEstadoTareaModal extends javax.swing.JPanel {
 
-   
-    public cambioEstadoTareaModal() {
+    private TareaModel tarea;
+    private CommonController commonController;
+    private TareaController tareaController;
+    public cambioEstadoTareaModal(TareaModel tarea) {
         initComponents();
+        this.commonController = DependencyFactory.getInstance().getCommonController();
+        this.tareaController = DependencyFactory.getInstance().getTareaController();
+        this.tarea = tarea;
+        CargarInfo();
+        CargarEstadosDisponibles();
+        
     }
 
+    private void CargarEstadosDisponibles()
+    {
+        try {
+            int tareaCod = tarea.getEstadoActual().getCodigo();
+            int perfil = ApplicationContext.getInstance().getSesion().getPerfil().getCodigo();
+            
+            List<ComboListItem> estados = commonController.GetEstadosDestinoTarea(perfil, tareaCod);
+            
+            for (ComboListItem estado : estados) {
+                cboEstado.addItem(estado);
+            }
+            
+            
+        } catch (Exception e) {
+        }
+        
+    }
+    
+    private void CargarInfo()
+    {
+        lbNombre.setText(tarea.getNombre());
+        lbDescripcion.setText(tarea.getDescripcion());
+        
+        lbEstado.setText(tarea.getEstadoActual().getNombre());
+        lbEstado.setTagColor(Color.decode(tarea.getEstadoActual().getColorTag()));
+        lbEstado.setTextColor(Color.decode(tarea.getEstadoActual().getColorTexto()));
+        
+        lbPrioridad.setText(tarea.getPrioridad().getNombre());
+        lbPrioridad.setTagColor(Color.decode(tarea.getPrioridad().getColorTag()));
+        lbPrioridad.setTextColor(Color.decode(tarea.getPrioridad().getColorTexto()));
+    }
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -69,7 +116,7 @@ public class cambioEstadoTareaModal extends javax.swing.JPanel {
         lbPrioridad.setTagColor(new java.awt.Color(0, 153, 0));
         lbPrioridad.setTextColor(new java.awt.Color(204, 204, 204));
 
-        labelForm3.setText("Nuevo Estado Tarea");
+        labelForm3.setText("Nuevo Estados Tarea ");
 
         labelForm4.setText("Comentario");
 
@@ -167,8 +214,30 @@ public class cambioEstadoTareaModal extends javax.swing.JPanel {
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     private void btnCambiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarActionPerformed
-      
-        DialogHelper.closeDialog(evt);
+
+        
+        try {
+            
+            if(txtComentario.getText().isBlank())
+            {
+                throw  new Exception("Debe ingresar un comentario.");
+            }
+            
+            ComboListItem estado = (ComboListItem)cboEstado.getSelectedItem();
+            
+            tareaController.CambiarEstado(tarea.getCodigo(), estado.getId(), txtComentario.getText());
+            
+            DialogHelper.closeDialog(evt);
+            
+                        
+        } catch (Exception e) {
+             JOptionPane.showMessageDialog(null,
+                    e.getMessage(),
+                    "Error!!",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        
+        
         
     }//GEN-LAST:event_btnCambiarActionPerformed
 

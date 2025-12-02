@@ -4,10 +4,12 @@ import com.formdev.flatlaf.FlatIntelliJLaf;
 import edu.utp.proyectojsg.controller.TrabajadorController;
 import edu.utp.proyectojsg.core.ApplicationContext;
 import edu.utp.proyectojsg.core.DependencyFactory;
+import edu.utp.proyectojsg.core.EncryptHelper;
 import edu.utp.proyectojsg.models.EmpleadoModel;
 import edu.utp.proyectojsg.models.PerfilModel;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import org.mindrot.jbcrypt.BCrypt;
 
 
 public class login extends javax.swing.JFrame {
@@ -148,11 +150,20 @@ public class login extends javax.swing.JFrame {
         
     }//GEN-LAST:event_btnSalirActionPerformed
 
+    public void limpiarControles()
+    {
+        txtusuario.setText("");
+        txtclave.setText("");
+    }
+    
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
        
         try {
             String usuario = txtusuario.getText();
             String clave = txtclave.getText();
+            
+            clave = BCrypt.hashpw(clave, EncryptHelper.KEY);
+            
             this.controller.IniciarSesion(usuario, clave);
             
             this.setVisible(false);
@@ -166,41 +177,6 @@ public class login extends javax.swing.JFrame {
                     "Error!!",
                     JOptionPane.ERROR_MESSAGE);
         }
-        
-        
-        /*EmpleadoModel empleado = new EmpleadoModel();
-            
-        if(txtusuario.getText().equals("admin"))
-        {
-            empleado.setCodigo("70000001");
-            empleado.setUsuario("Administrador");
-            empleado.setNombre("Junior");
-            empleado.setApellido("Mariños");
-            empleado.setPerfil(new PerfilModel(1,"Administrador",true,""));
-        }else if(txtusuario.getText().equals("supervisor"))
-        {
-            empleado.setUsuario("supervisor");
-            empleado.setNombre("Ronald");
-            empleado.setApellido("Velasquez");
-            empleado.setPerfil(new PerfilModel(2,"Supervisor",true,""));
-        }else if(txtusuario.getText().equals("trabajador"))
-        {
-            empleado.setUsuario("colaborador");
-            empleado.setNombre("Liliana");
-            empleado.setApellido("Contreras");
-            empleado.setPerfil(new PerfilModel(3,"Colaborador",true,""));
-        }else{
-             JOptionPane.showMessageDialog(
-                            null, 
-                            "Credenciales incorrectas.", 
-                            "Mensaje", 
-                            JOptionPane.INFORMATION_MESSAGE);
-             return;
-        }
-        
-        ApplicationContext.getInstance().setUsuarioSesion(empleado);
-        */
-        
         
         
         

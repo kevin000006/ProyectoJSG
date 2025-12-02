@@ -64,6 +64,12 @@ public class CommonRepositoryImpl implements ICommonRepository{
     public List<ComboListItem> finAllTareasEquipo(int equipo) throws Exception {
         return this.dao.finAllTareasEquipo(equipo);
     }
+
+    @Override
+    public List<ComboListItem> finAllFlujoDestino(int estadoOrigen, int perfil) throws Exception {
+       
+        return this.dao.finAllFlujoDestino(estadoOrigen, perfil);
+    }
     
     
     

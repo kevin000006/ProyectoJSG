@@ -4,7 +4,7 @@ import edu.utp.proyectojsg.core.ApplicationContext;
 import edu.utp.proyectojsg.models.TareaModel;
 import edu.utp.proyectojsg.views.helpers.DialogHelper;
 import edu.utp.proyectojsg.views.pages.shareds.bitacoraTarea.bitacoraTarea;
-import edu.utp.proyectojsg.views.pages.shareds.bitacoraTarea.cambioEstadoTareaModal;
+import edu.utp.proyectojsg.views.pages.shareds.cambioestado.cambioEstadoTareaModal;
 import java.awt.Color;
 
 
@@ -162,7 +162,7 @@ public class TareaSupervisorItem extends javax.swing.JPanel {
 
     private void btnCambiarEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarEstadoActionPerformed
        
-        cambioEstadoTareaModal form = new cambioEstadoTareaModal();
+        cambioEstadoTareaModal form = new cambioEstadoTareaModal(tarea);
         
         DialogHelper.OpenDialog(ApplicationContext.getInstance().getDashboard(), form, "Cambiar Estado Tarea");
         

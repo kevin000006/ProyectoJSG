@@ -4,6 +4,7 @@ import edu.utp.proyectojsg.core.ResponsePaginador;
 import edu.utp.proyectojsg.dao.tarea.ITareaDAO;
 import edu.utp.proyectojsg.dao.tarea.TareaDAOJdbcImpl;
 import edu.utp.proyectojsg.models.BitacoraTareaModel;
+import edu.utp.proyectojsg.models.DashboardResumen;
 import edu.utp.proyectojsg.models.TareaModel;
 import edu.utp.proyectojsg.repository.ObservableRepository;
 import java.util.List;
@@ -72,5 +73,26 @@ public class TareaRepositoryImpl extends ObservableRepository implements ITareaR
     {
         return this.dao.ListarTareasActivasXEquipo(equipo);
     }
+
+    @Override
+    public List<TareaModel> ListarTareasActivasXColaboradorEquipo(String colaborador, int equipo) throws Exception {
+        return this.dao.ListarTareasActivasXColaboradorEquipo(colaborador, equipo);
+    }
+
+    @Override
+    public void AsignarResponsableTarea(int equipo, int tarea, String responsable) throws Exception {
+         this.dao.AsignarResponsableTarea(equipo, tarea, responsable);
+         notifyObservers();
+    }
+
+    @Override
+    public DashboardResumen obtenerDashboradTareas() throws Exception {
+      return  this.dao.obtenerDashboradTareas();
+    }
+
+   
+    
+    
+    
     
 }

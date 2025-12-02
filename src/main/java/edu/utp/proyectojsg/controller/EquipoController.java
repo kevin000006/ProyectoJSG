@@ -3,7 +3,7 @@ package edu.utp.proyectojsg.controller;
 import edu.utp.proyectojsg.command.ICommand;
 import edu.utp.proyectojsg.command.IQueryResultCommand;
 import edu.utp.proyectojsg.command.equipo.AsignarColaboradorCommand;
-import edu.utp.proyectojsg.command.equipo.AsignarResponsableTareaCommand;
+import edu.utp.proyectojsg.command.tarea.AsignarResponsableTareaCommand;
 import edu.utp.proyectojsg.command.equipo.AsignarTareaCommand;
 import edu.utp.proyectojsg.command.equipo.EditarEquipoCommand;
 import edu.utp.proyectojsg.command.equipo.EmpleadosXEquipoCommand;
@@ -113,17 +113,7 @@ public class EquipoController {
     }
     
     
-    public void AsignarResponsableTarea(int equipo, int tareaa, String responsable)throws Exception
-    {
-        try {
-            // AsignarResponsableTareaCommand
-            ICommand command = new AsignarResponsableTareaCommand(equipoRepository, equipo, tareaa, responsable);
-            command.execute();
-            
-        } catch (Exception e) {
-            throw new Exception(e.getMessage());
-        }
-    }
+    
     
     public List<EmpeladoInEquipoModel> GetEmpleadoXEquipo(int equipo)throws Exception
     {

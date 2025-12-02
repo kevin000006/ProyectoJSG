@@ -2,6 +2,7 @@ package edu.utp.proyectojsg.dao.trabajador;
 
 import edu.utp.proyectojsg.core.ApplicationContext;
 import edu.utp.proyectojsg.core.DatabaseConnectionManager;
+import edu.utp.proyectojsg.core.EncryptHelper;
 import edu.utp.proyectojsg.core.ResponsePaginador;
 import edu.utp.proyectojsg.models.ComboListItem;
 import edu.utp.proyectojsg.models.EmpleadoModel;
@@ -16,6 +17,7 @@ import java.sql.Timestamp;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
+import org.mindrot.jbcrypt.BCrypt;
 
 
 public class TrabajadorDAOJdbcImpl implements ITrabajadorDAO{
@@ -26,6 +28,9 @@ public class TrabajadorDAOJdbcImpl implements ITrabajadorDAO{
         Connection connection = null;
         CallableStatement cs = null;
         try {
+            String clave= BCrypt.hashpw(entity.getCodigo(), EncryptHelper.KEY);
+            
+            
             connection = DatabaseConnectionManager.getInstance().getConnection();
             // Llamada al Stored Procedure
             cs = connection.prepareCall("call SP_RegistrarTrabajador (?,?,?,?,?,?,?,?,?,?)");
@@ -36,7 +41,7 @@ public class TrabajadorDAOJdbcImpl implements ITrabajadorDAO{
             cs.setInt(5, entity.getEdad());
             cs.setString(6, entity.getGenero());
             cs.setString(7, entity.getUsuario());
-            cs.setString(8, entity.getCodigo());
+            cs.setString(8, clave);
             cs.setInt(9, entity.getProfesion().getCodigo());
             cs.setInt(10, entity.getPerfil().getCodigo());
               
@@ -161,6 +166,28 @@ public class TrabajadorDAOJdbcImpl implements ITrabajadorDAO{
     }
 
     @Override
+    public void cambiarClave(String claveActual, String claveNueva, String claveNueva2) throws SQLException {
+        
+        Connection connection = null;
+        CallableStatement cs = null;
+        try {
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Trabajador_CambiarClave (?,?,?,?)");
+            cs.setString(1, ApplicationContext.getInstance().getSesion().getCodigo());
+            cs.setString(2, claveActual);
+            cs.setString(3, claveNueva);
+            cs.setString(4, claveNueva2);
+              
+            cs.executeUpdate();
+        } finally {
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+    }
+    
+
+    @Override
     public boolean iniciarSesion(String usuario, String clave)throws SQLException {
         
         
@@ -218,6 +245,7 @@ public class TrabajadorDAOJdbcImpl implements ITrabajadorDAO{
                         {
                             ApplicationContext.getInstance().setEquipoContext(misEquipos.get(0));
                         }else{
+                           
                             ApplicationContext.getInstance().setEquipoContext(null);
                         }
                         

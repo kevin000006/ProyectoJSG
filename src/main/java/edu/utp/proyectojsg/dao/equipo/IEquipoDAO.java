@@ -17,7 +17,7 @@ public interface IEquipoDAO extends  IGenericDAO<EquipoModel, Integer>{
     
     List<EmpeladoInEquipoModel> EmpleadosXEquipo(int equipo)throws SQLException;
     
-    void AsignarResponsableTarea(int equipo, int tarea, String responsable) throws SQLException;
+    
     
     
     

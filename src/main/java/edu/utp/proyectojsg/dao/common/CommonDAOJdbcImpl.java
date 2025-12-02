@@ -289,11 +289,37 @@ public class CommonDAOJdbcImpl implements ICommonDAO{
         return resultado;
         
     }
-    
-    
-    
-    
-    
+
+    @Override
+    public List<ComboListItem> finAllFlujoDestino(int estadoOrigen, int perfil) throws SQLException {
+        
+        Connection connection = null;
+        CallableStatement cs = null;
+        ResultSet rs = null;
+        List<ComboListItem> resultado = new ArrayList();
+        
+         try {
+             
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_FlujoEstado_ObtenerDestinos(?,?)");
+            cs.setInt(1, perfil);
+            cs.setInt(2, estadoOrigen);
+            rs = cs.executeQuery();     
+           
+            
+            while (rs.next()) {                
+                resultado.add(mapResultToCombo(rs));                
+            }
+            
+        } finally {
+             if (rs != null) { try { rs.close(); } catch (SQLException e){}}
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+        return resultado;
+        
+    }
     
     
     private ComboListItem mapResultToCombo(ResultSet rs) throws SQLException

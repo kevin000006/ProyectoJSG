@@ -69,6 +69,11 @@ public class TrabajadorRepositoryImpl extends ObservableRepository implements IT
     public boolean iniciarSesion(String usuario, String clave) throws Exception {
         return this.dao.iniciarSesion(usuario, clave);
     }
+
+    @Override
+    public void cambiarClave(String claveActual, String claveNueva, String claveNueva2) throws Exception {
+        this.dao.cambiarClave(claveActual, claveNueva, claveNueva2);
+    }
     
     
     

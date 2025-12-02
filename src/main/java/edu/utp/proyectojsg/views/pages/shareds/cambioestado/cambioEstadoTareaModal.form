@@ -190,7 +190,7 @@
     </Component>
     <Component class="edu.utp.proyectojsg.views.components.Labels.LabelForm" name="labelForm3">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Nuevo Estado Tarea"/>
+        <Property name="text" type="java.lang.String" value="Nuevo Estados Tarea "/>
       </Properties>
     </Component>
     <Component class="javax.swing.JComboBox" name="cboEstado">

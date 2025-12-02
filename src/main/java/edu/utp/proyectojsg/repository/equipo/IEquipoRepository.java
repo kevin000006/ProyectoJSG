@@ -16,7 +16,7 @@ public interface IEquipoRepository extends IRepository<EquipoModel, Integer>,IOb
      void RemoverTarea(int equipo, int tarea) throws Exception;
      
      List<EmpeladoInEquipoModel> EmpleadosXEquipo(int equipo)throws Exception;
-     void AsignarResponsableTarea(int equipo, int tarea, String responsable) throws Exception;
+     
      
      
 }

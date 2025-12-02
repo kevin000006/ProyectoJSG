@@ -14,6 +14,8 @@ import edu.utp.proyectojsg.views.pages.admin.Maestras.Profesiones;
 import edu.utp.proyectojsg.views.pages.admin.principal;
 import edu.utp.proyectojsg.views.pages.admin.tareas.Bandeja;
 import edu.utp.proyectojsg.views.pages.admin.trabajadores.trabajadores;
+import edu.utp.proyectojsg.views.pages.shareds.error.frmSinEquipo;
+import edu.utp.proyectojsg.views.pages.shareds.seguridad.frmCambioClave;
 import edu.utp.proyectojsg.views.pages.supervisor.principalSupervisor;
 import edu.utp.proyectojsg.views.pages.trabajador.principalTrabajador;
 import java.awt.BorderLayout;
@@ -36,6 +38,7 @@ public class dashboard extends javax.swing.JFrame {
 
     private final int ANCHO_SIDEBAR_DEFAULT = 270;
     private login login;
+   
     public dashboard() {
         initComponents();
        
@@ -85,11 +88,11 @@ public class dashboard extends javax.swing.JFrame {
                 break;
             case 2:
                  opcioens = getOpcionesSupervisor();
-                 pageInit = new principalSupervisor();
+                 pageInit = ApplicationContext.getInstance().getMisEquipos().isEmpty() ? new frmSinEquipo() : new principalSupervisor();
                 break;
             case 3:
                  opcioens = getOpcionesTrabajador();
-                 pageInit = new principalTrabajador();
+                 pageInit = ApplicationContext.getInstance().getMisEquipos().isEmpty() ? new frmSinEquipo() : new principalTrabajador();
                 break;
             default:
                 opcioens = new ArrayList<JComponent>();
@@ -114,10 +117,10 @@ public class dashboard extends javax.swing.JFrame {
                  pageInit = new principal();
                 break;
             case 2:
-                 pageInit = new principalSupervisor();
+                 pageInit = ApplicationContext.getInstance().getMisEquipos().isEmpty() ? new frmSinEquipo() : new principalSupervisor();
                 break;
             case 3:
-                 pageInit = new principalTrabajador();
+                 pageInit = ApplicationContext.getInstance().getMisEquipos().isEmpty() ? new frmSinEquipo() : new principalTrabajador();
                 break;
             default:
                 pageInit = null;
@@ -135,8 +138,11 @@ public class dashboard extends javax.swing.JFrame {
     {              
         List<JComponent> opcioens = new ArrayList<>();
         
+        JInternalFrame myPrincipal = 
+                ApplicationContext.getInstance().getMisEquipos().isEmpty() ? new frmSinEquipo() : new principalTrabajador();
+        
         opcioens.add(new MenuItem("/images/menu-icon-default.png","Mis Tareas",
-                ActionListener ->{ this.ShowPage(new principalTrabajador());}
+                ActionListener ->{ this.ShowPage( myPrincipal);}
         ));
 
         /*opcioens.add(new MenuItem("/images/menu-icon-default.png","Tareas Completadas",
@@ -144,7 +150,7 @@ public class dashboard extends javax.swing.JFrame {
         ));*/
         
         opcioens.add(new MenuItem("/images/menu-icon-default.png","Cambiar Contraseña",
-                ActionListener ->{ this.ShowPage(new principalTrabajador());}
+                ActionListener ->{ this.ShowPage(new frmCambioClave());}
         ));
         
         return opcioens;
@@ -154,16 +160,24 @@ public class dashboard extends javax.swing.JFrame {
     {              
         List<JComponent> opcioens = new ArrayList<>();
         
+        JInternalFrame myPrincipal = 
+                ApplicationContext.getInstance().getMisEquipos().isEmpty() ? new frmSinEquipo() : new principalSupervisor();
+        
+        
         opcioens.add(new MenuItem("/images/menu-icon-default.png","Principal",
-                ActionListener ->{ this.ShowPage(new principalSupervisor());}
+                ActionListener ->{ this.ShowPage(myPrincipal);}
         ));
         
+         JInternalFrame myBandeja = 
+                ApplicationContext.getInstance().getMisEquipos().isEmpty() ? new frmSinEquipo() : new Bandeja();
+        
+        
         opcioens.add(new MenuItem("/images/menu-icon-default.png","Gestionar Mis Tareas",
-           ActionListener ->{ this.ShowPage(new Bandeja());}
+           ActionListener ->{ this.ShowPage(myBandeja);}
         ));
 
          opcioens.add(new MenuItem("/images/menu-icon-default.png","Cambiar Contraseña",
-                ActionListener ->{ this.ShowPage(new principalSupervisor());}
+                ActionListener ->{ this.ShowPage(new frmCambioClave());}
         ));
         
         return opcioens;
@@ -178,11 +192,11 @@ public class dashboard extends javax.swing.JFrame {
         opcioens.add(new MenuItem("/images/menu-icon-dashboard.png","Principal",
                 ActionListener ->{ this.ShowPage(new principal());}
         ));
-        
+        /*
         opcioens.add(getTitleGroupMenu("Reportes"));
        
         opcioens.add(new MenuItem("/images/menu-icon-default.png","Actividades",null));
-        
+        */
         opcioens.add(getTitleGroupMenu("MAESTRAS"));
         opcioens.add(new MenuItem("/images/menu-icon-default.png","Empleados",
          ActionListener ->{ this.ShowPage(new trabajadores());}
@@ -203,10 +217,12 @@ public class dashboard extends javax.swing.JFrame {
         ActionListener ->{ this.ShowPage(new PrioridadeTarea());}
         ));
         
-        /*
+        
         opcioens.add(getTitleGroupMenu("SEGURIDAD"));
-        opcioens.add(new MenuItem("/images/menu-icon-default.png","Perfiles",null));
-        */
+        opcioens.add(new MenuItem("/images/menu-icon-default.png","Cambiar Contraseña",
+                ActionListener ->{ this.ShowPage(new frmCambioClave());}
+        ));
+        
         
         return opcioens;
     }
@@ -457,6 +473,7 @@ public class dashboard extends javax.swing.JFrame {
         
         ApplicationContext.getInstance().getDashboard().setVisible(false);
         ApplicationContext.getInstance().getDashboard().dispose();
+         ApplicationContext.getInstance().getLogin().limpiarControles();
         ApplicationContext.getInstance().getLogin().setVisible(true);
         
     }//GEN-LAST:event_sSalirMouseClicked

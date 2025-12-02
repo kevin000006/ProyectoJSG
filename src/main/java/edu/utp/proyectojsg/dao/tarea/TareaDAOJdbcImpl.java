@@ -4,6 +4,7 @@ import edu.utp.proyectojsg.core.ApplicationContext;
 import edu.utp.proyectojsg.core.DatabaseConnectionManager;
 import edu.utp.proyectojsg.core.ResponsePaginador;
 import edu.utp.proyectojsg.models.BitacoraTareaModel;
+import edu.utp.proyectojsg.models.DashboardResumen;
 import edu.utp.proyectojsg.models.EmpleadoModel;
 import edu.utp.proyectojsg.models.EquipoModel;
 import edu.utp.proyectojsg.models.EstadoTareaModel;
@@ -123,6 +124,15 @@ public class TareaDAOJdbcImpl implements ITareaDAO{
             if(ApplicationContext.getInstance().getEquipoContext() != null)
             {
                 equipo = ApplicationContext.getInstance().getEquipoContext().getId();
+                
+                
+            }else{
+                
+                if(ApplicationContext.getInstance().getSesion().getPerfil().getCodigo() != 1)
+                {
+                    equipo = -1;
+                }
+                
             }
             
             String[] filtros = filter.split("\\|");
@@ -187,6 +197,28 @@ public class TareaDAOJdbcImpl implements ITareaDAO{
         return resultado; 
         
     }
+
+    @Override
+    public void AsignarResponsableTarea(int equipo, int tarea, String responsable) throws SQLException {
+        
+        Connection connection = null;
+        CallableStatement cs = null;
+        try {
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Tarea_AsignarResponsable (?,?,?)");
+            cs.setInt(1, tarea);
+            cs.setString(2, responsable);
+            cs.setInt(3, equipo);
+            cs.executeUpdate();
+        } finally {
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+    }
+    
+    
+    
     
     public List<TareaModel> ListarTareasActivasXEquipo(int equipo)throws SQLException
     {
@@ -215,6 +247,124 @@ public class TareaDAOJdbcImpl implements ITareaDAO{
         
         return resultado; 
     }
+    
+    @Override
+    public List<TareaModel> ListarTareasActivasXColaboradorEquipo(String colaborador,int equipo)throws SQLException
+    {
+        Connection connection = null;
+        CallableStatement cs = null;
+        ResultSet rs = null;
+        List<TareaModel> resultado = new ArrayList();
+        
+        
+         try {
+                        
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Trabajador_ListarTareasActivas(?,?)");            
+            cs.setString(1, colaborador);
+            cs.setInt(2, equipo);
+            
+            rs = cs.executeQuery();            
+            while (rs.next()) {                
+                resultado.add(mapResultToTarea(rs));                
+            }
+            
+        } finally {
+             if (rs != null) { try { rs.close(); } catch (SQLException e){}}
+             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+        return resultado; 
+    }
+
+    @Override
+    public DashboardResumen obtenerDashboradTareas() throws SQLException {
+        
+        Connection connection = null;
+        CallableStatement cs = null;
+        DashboardResumen resumen = new DashboardResumen();
+        
+        try {
+            
+            connection = DatabaseConnectionManager.getInstance().getConnection();
+            // Llamada al Stored Procedure
+            cs = connection.prepareCall("call SP_Dashboard_ResumenTareas()");  
+            
+            boolean hasResults = cs.execute();
+            
+            // ==================================================================
+            // 1. PROCESAR RESULT SET 1: Indicadores (KPIs)
+            // ==================================================================
+            if (hasResults) {
+                try (ResultSet rs1 = cs.getResultSet()) {
+                    if (rs1.next()) {
+                        resumen.setTotalCerradas(rs1.getInt("total_cerradas"));
+                        resumen.setTotalPendientes(rs1.getInt("total_pendientes"));
+                        resumen.setTotalEnProgreso(rs1.getInt("total_en_progreso"));
+                    }
+                }
+            }
+            
+            
+            // ==================================================================
+            // 2. PROCESAR RESULT SET 2: Porcentaje por Prioridad
+            // ==================================================================
+            if (cs.getMoreResults()) {
+                try (ResultSet rs2 = cs.getResultSet()) {
+                    List<DashboardResumen.PrioridadPorcentaje> listaPrioridad = new ArrayList<>();
+                    while (rs2.next()) {
+                        DashboardResumen.PrioridadPorcentaje item = new DashboardResumen.PrioridadPorcentaje();
+                        item.setPrioridadNombre(rs2.getString("prioridad_nombre"));
+                        item.setPrioridadColor(rs2.getString("prioridad_color"));
+                        item.setCantidadTareas(rs2.getInt("cantidad_tareas"));
+                        item.setPorcentaje(rs2.getDouble("porcentaje"));
+                        listaPrioridad.add(item);
+                    }
+                    resumen.setPrioridades(listaPrioridad);
+                }
+            }
+            
+            // ==================================================================
+            // 3. PROCESAR RESULT SET 3: Tareas Cerradas por Mes (Tendencia)
+            // ==================================================================
+            if (cs.getMoreResults()) {
+                try (ResultSet rs3 = cs.getResultSet()) {
+                    List<DashboardResumen.CerradasPorMes> listaTendencia = new ArrayList<>();
+                    while (rs3.next()) {
+                        DashboardResumen.CerradasPorMes item = new DashboardResumen.CerradasPorMes();
+                        item.setMesCierre(rs3.getString("mes_cierre"));
+                        item.setTareasCerradasMes(rs3.getInt("tareas_cerradas_mes"));
+                        listaTendencia.add(item);
+                    }
+                    resumen.setTendenciaCierre(listaTendencia);
+                }
+            }
+            
+            // ==================================================================
+            // 4. PROCESAR RESULT SET 4: Tareas por Equipo (Gráfico Comparativo)
+            // ==================================================================
+            if (cs.getMoreResults()) {
+                try (ResultSet rs4 = cs.getResultSet()) {
+                    List<DashboardResumen.TareasPorEquipo> listaPorEquipo = new ArrayList<>();
+                    while (rs4.next()) {
+                        DashboardResumen.TareasPorEquipo item = new DashboardResumen.TareasPorEquipo();
+                        item.setEquipoNombre(rs4.getString("equipo_nombre"));
+                        item.setTareasActivas(rs4.getInt("tareas_activas"));
+                        item.setTareasCerradasTotales(rs4.getInt("tareas_cerradas_totales"));
+                        listaPorEquipo.add(item);
+                    }
+                    resumen.setTareasPorEquipo(listaPorEquipo);
+                }
+            }
+            
+        } finally {
+              if (cs != null) { try { cs.close(); } catch (SQLException e){}}
+        }
+        
+        return resumen;
+    }
+    
     
     
     

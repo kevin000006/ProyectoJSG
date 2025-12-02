@@ -223,24 +223,7 @@ public class EquipoDAOJdbcImpl implements IEquipoDAO{
         return resultado;
     }
 
-    @Override
-    public void AsignarResponsableTarea(int equipo, int tarea, String responsable) throws SQLException {
     
-        Connection connection = null;
-        CallableStatement cs = null;
-        try {
-            connection = DatabaseConnectionManager.getInstance().getConnection();
-            // Llamada al Stored Procedure
-            cs = connection.prepareCall("call SP_Tarea_AsignarResponsable (?,?,?)");
-            cs.setInt(1, tarea);
-            cs.setString(2, responsable);
-            cs.setInt(3, equipo);
-            cs.executeUpdate();
-        } finally {
-             if (cs != null) { try { cs.close(); } catch (SQLException e){}}
-        }
-        
-    }
     
     
     
